@@ -1,0 +1,13 @@
+<svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Solid 'A' body (Left leg & crossbar) -->
+  <path d="M 240 100 L 100 400 H 180 L 210 320 H 330 L 240 100 Z" fill="#ffffff" />
+  
+  <!-- Page 1 (outer) -->
+  <path d="M 240 60 L 420 280 Q 320 400 160 400" stroke="#ffffff" stroke-width="24" stroke-linecap="square" fill="none" />
+  
+  <!-- Page 2 (middle) -->
+  <path d="M 280 80 L 460 300 Q 360 420 200 420" stroke="#ffffff" stroke-width="24" stroke-linecap="square" fill="none" />
+  
+  <!-- Page 3 (inner) -->
+  <path d="M 320 100 L 500 320 Q 400 440 240 440" stroke="#ffffff" stroke-width="24" stroke-linecap="square" fill="none" />
+</svg>
