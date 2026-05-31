@@ -24,7 +24,7 @@ export default function Home() {
           </p>
           
           <div style={{ marginTop: '2rem' }}>
-            <a href="https://wa.me/910000000000" className="line-link">Send PDF on WhatsApp & Collect Print</a>
+            <a href="https://wa.me/919362115217" className="line-link">Send PDF on WhatsApp & Collect Print</a>
           </div>
         
         <RotatingBadge />
@@ -161,8 +161,8 @@ export default function Home() {
           <h3 className="solid-text" style={{ margin: '0 auto 2rem' }}>Visit Aruna Xerox today or send your files through WhatsApp for quick printing.</h3>
           
           <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="tel:+910000000000" className="line-link">Call Us Now</a>
-            <a href="https://wa.me/910000000000" className="line-link">WhatsApp Your Files</a>
+            <a href="tel:+919362115217" className="line-link">Call Us Now</a>
+            <a href="https://wa.me/919362115217" className="line-link">WhatsApp Your Files</a>
             <Link href="/contact" className="line-link">Visit Our Shop</Link>
           </div>
         </section>

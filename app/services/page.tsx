@@ -122,7 +122,7 @@ export default function Services() {
           <p style={{ fontSize: '1.2rem', color: 'rgba(255,255,255,0.7)', maxWidth: '600px', margin: '0 auto 3rem auto' }}>
             Send us your documents directly on WhatsApp and skip the waiting line. Collect your high-quality prints instantly.
           </p>
-          <a href="https://wa.me/910000000000" className="line-link" style={{ fontSize: '1.5rem' }}>
+          <a href="https://wa.me/919362115217" className="line-link" style={{ fontSize: '1.5rem' }}>
             Send Files via WhatsApp →
           </a>
         </Reveal>
