@@ -1,3 +1,4 @@
+import { ArrowRight, Printer, Star, Truck } from "lucide-react";
 import { icons } from "@/lib/content";
 import { links, site } from "@/lib/site";
 import { Btn, ChatIcon, Icon, Leaf } from "./ui";
@@ -24,7 +25,7 @@ export default function Hero() {
               <span key={c} style={{ width: 20, height: 20, borderRadius: "50%", background: c, marginLeft: i ? -6 : 0, mixBlendMode: "multiply" }} />
             ))}
           </span>
-          Aruna Xerox<span className="m-hide">&nbsp;· Tirupattur’s xerox shop</span>&nbsp;· Since {site.since}
+          <span>Aruna Xerox<span className="m-hide"> · Tirupattur’s xerox shop</span> · Since {site.since}</span>
         </span>
 
         <h1 className="m-h1 col" style={{ fontSize: 96, fontWeight: 800, letterSpacing: "-.05em", lineHeight: 0.98, alignItems: "center", gap: 6 }}>
@@ -48,13 +49,13 @@ export default function Hero() {
 
         <div className="up row" style={{ gap: 12, justifyContent: "center", animationDelay: ".26s" }}>
           <Btn href={links.whatsapp} external variant="magenta" shine style={{ boxShadow: "0 14px 30px -14px rgba(185,81,158,.8)" }}><ChatIcon />WhatsApp your file</Btn>
-          <Btn href="#machines" variant="outline">Xerox machine enquiry <span className="ar">→</span></Btn>
+          <Btn href="#machines" variant="outline">Xerox machine enquiry <ArrowRight className="ar" size={18} aria-hidden="true" /></Btn>
         </div>
 
         <div className="up row" style={{ gap: 10, justifyContent: "center", fontSize: 15, fontWeight: 600, color: "var(--muted)", animationDelay: ".32s" }}>
-          <span className="chip"><Icon d={icons.clock} size={20} stroke="#137A8F" />Opens {site.hours.open}, every day</span>
-          <span className="chip"><Icon d={icons.star} size={20} fill="#E8A800" />{site.rating.value} on Google</span>
-          <span className="chip"><Icon d={icons.pin} size={20} stroke="var(--m)" />60, Pudupet Road, opp. KVB Bank</span>
+          <span className="chip"><Icon as={icons.clock} size={19} color="#137A8F" />Opens {site.hours.open}, every day</span>
+          <span className="chip"><Icon as={icons.star} size={19} color="#E8A800" fill="#E8A800" />{site.rating.value} on Google</span>
+          <span className="chip"><Icon as={icons.pin} size={19} color="var(--m)" />60, Pudupet Road, opp. KVB Bank</span>
         </div>
       </div>
 
@@ -65,7 +66,7 @@ export default function Hero() {
           <span className="pill">Shop front, 60 Pudupet Road</span>
           <div className="m-hide col" style={{ position: "absolute", right: 18, top: 18, width: 250, background: "rgba(255,255,255,.82)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,.9)", borderRadius: 20, padding: 16, gap: 10, boxShadow: "0 20px 40px -24px rgba(0,0,0,.4)" }}>
             <div className="row" style={{ justifyContent: "space-between" }}>
-              <b style={{ fontSize: 15 }}>Sample order</b>
+              <b className="row" style={{ gap: 7, fontSize: 15 }}><Printer size={16} aria-hidden="true" />Sample order</b>
               <span className="row" style={{ gap: 6, fontSize: 13, fontWeight: 600, color: "var(--m-dark)" }}><span className="dot" style={{ width: 7, height: 7, background: "var(--m)" }} />Printing</span>
             </div>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>Project report · 42 pages · Colour + spiral</span>
@@ -76,16 +77,16 @@ export default function Hero() {
           </div>
         </div>
         <div className="up lift" style={{ ...tile, animationDelay: ".5s", background: "var(--m)", color: "#fff" }}>
-          <span style={{ fontSize: 15, fontWeight: 500, opacity: 0.9 }}>Google rating</span>
+          <span className="row" style={{ gap: 8, fontSize: 15, fontWeight: 500, opacity: 0.95 }}><Star size={17} fill="currentColor" aria-hidden="true" />Google rating</span>
           <div><b style={{ fontSize: 48, fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1 }}>{site.rating.value}</b><span style={{ fontSize: 22 }}> ★</span><div style={{ fontSize: 15, opacity: 0.9 }}>{site.rating.count} reviews</div></div>
         </div>
         <div className="up lift" style={{ ...tile, animationDelay: ".58s", background: "#EAF7FA", border: "1px solid #D4EEF3" }}>
-          <span style={{ fontSize: 15, fontWeight: 500, color: "#137A8F" }}>Opens early</span>
+          <span className="row" style={{ gap: 8, fontSize: 15, fontWeight: 500, color: "#137A8F" }}><Icon as={icons.clock} size={17} />Opens early</span>
           <div><b style={{ fontSize: 40, fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1 }}>{site.hours.open}</b><div style={{ fontSize: 15, color: "var(--muted)" }}>to {site.hours.close}, every day</div></div>
         </div>
         <div className="up lift m-span row" style={{ ...tile, flexDirection: "row", flexWrap: "nowrap", animationDelay: ".66s", gridColumn: "span 2", background: "var(--ink)", color: "#fff", padding: "22px 26px", gap: 20, alignItems: "center" }}>
           <div className="col" style={{ gap: 6 }}>
-            <span style={{ fontSize: 15, color: "#A9A9AE" }}>Xerox machine sales &amp; service</span>
+            <span className="row" style={{ gap: 8, fontSize: 15, color: "#A9A9AE" }}><Truck size={17} aria-hidden="true" />Xerox machine sales &amp; service</span>
             <b style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-.02em", lineHeight: 1.2 }}>4 districts · 100 km service radius</b>
           </div>
           <Leaf size={64} color="var(--y)" style={{ animation: "bob 5s ease-in-out infinite" }} />

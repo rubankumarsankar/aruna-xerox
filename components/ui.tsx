@@ -1,18 +1,25 @@
 import type { CSSProperties, ReactNode } from "react";
-import { icons } from "@/lib/content";
+import type { LucideIcon } from "lucide-react";
 
-export function Icon({ d, size = 22, stroke = "currentColor", fill = "none", width = 2 }: {
-  d: string; size?: number; stroke?: string; fill?: string; width?: number;
+/** Consistent wrapper around Lucide icons (decorative by default). */
+export function Icon({ as: Cmp, size = 22, color = "currentColor", fill = "none", width = 2, className }: {
+  as: LucideIcon; size?: number; color?: string; fill?: string; width?: number; className?: string;
 }) {
+  return <Cmp size={size} color={color} fill={fill} strokeWidth={width} absoluteStrokeWidth={false} aria-hidden="true" className={className} />;
+}
+
+/** WhatsApp glyph in the same outline style (Tabler "brand-whatsapp", MIT). */
+export function WhatsAppIcon({ size = 22, width = 2 }: { size?: number; width?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill={fill} stroke={fill === "none" ? stroke : "none"}
-      strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
     </svg>
   );
 }
 
-export const ChatIcon = ({ stroke = "currentColor" }: { stroke?: string }) => <Icon d={icons.chat} stroke={stroke} />;
+/** Back-compat alias: every "send file" button uses the WhatsApp glyph. */
+export const ChatIcon = WhatsAppIcon;
 
 type BtnVariant = "magenta" | "dark" | "light" | "outline" | "ghost" | "green";
 

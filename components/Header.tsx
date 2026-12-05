@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { icons } from "@/lib/content";
 import { links, site } from "@/lib/site";
 import { ChatIcon, Icon } from "./ui";
@@ -15,7 +16,6 @@ const nav = [
   { href: "#visit", label: "Contact" },
 ] as const;
 
-const phoneIcon = "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -75,9 +75,9 @@ export default function Header() {
 
           <div className="hdr-cta">
             <a className="btn btn-green hdr-btn hdr-wa" href={links.whatsapp} target="_blank" rel="noopener noreferrer"><ChatIcon />WhatsApp</a>
-            <a className="btn btn-dark hdr-btn" href={links.call} aria-label={`Call ${site.phoneDisplay}`}><Icon d={phoneIcon} size={18} /><span className="hdr-call-txt">Call now</span></a>
+            <a className="btn btn-dark hdr-btn" href={links.call} aria-label={`Call ${site.phoneDisplay}`}><Icon as={icons.phone} size={18} /><span className="hdr-call-txt">Call now</span></a>
             <button type="button" className="hdr-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
-              <span /><span /><span />
+              <Menu className="hdr-burger-ico ico-menu" size={20} aria-hidden="true" /><X className="hdr-burger-ico ico-x" size={20} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -86,13 +86,13 @@ export default function Header() {
           <nav aria-label="Mobile" className="mmenu-nav">
             {nav.map((n, k) => (
               <a key={n.href} href={n.href} onClick={close} style={{ transitionDelay: open ? `${80 + k * 45}ms` : "0ms" }}>
-                <span className="mmenu-num">0{k + 1}</span>{n.label}<span className="ar">→</span>
+                <span className="mmenu-num">0{k + 1}</span>{n.label}<ArrowRight className="ar" size={22} aria-hidden="true" />
               </a>
             ))}
           </nav>
           <div className="mmenu-foot">
             <a className="btn btn-green" href={links.whatsapp} target="_blank" rel="noopener noreferrer"><ChatIcon />WhatsApp your file</a>
-            <a className="btn btn-outline" href={links.directions} target="_blank" rel="noopener noreferrer"><Icon d={icons.pin} size={20} />Get directions</a>
+            <a className="btn btn-outline" href={links.directions} target="_blank" rel="noopener noreferrer"><Icon as={icons.pin} size={20} />Get directions</a>
             <span className="mmenu-addr">{site.address.street}, {site.address.city} · {site.phoneDisplay}</span>
           </div>
         </div>

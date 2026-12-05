@@ -1,5 +1,6 @@
-import { areas, machines, range, reviews, serve, services, steps, timeline, visitSteps, why, C, M, Y } from "@/lib/content";
+import { areas, icons, machines, range, reviews, serve, services, steps, timeline, visitSteps, why, C, M, Y } from "@/lib/content";
 import { links, site, yearsInBusiness } from "@/lib/site";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Faq from "./Faq";
 import { Btn, ChatIcon, Eyebrow, Icon, Leaf, vars } from "./ui";
 
@@ -52,7 +53,7 @@ function PathCard({ href, dark, photo, tag, title, body, img }: { href: string; 
         <span style={{ fontSize: 15, fontWeight: 600, color: dark ? C : M }}>{tag}</span>
         <div className="row" style={{ flexWrap: "nowrap", justifyContent: "space-between", gap: 16 }}>
           <h2 className="type m-h2" style={{ fontSize: 34, fontWeight: 700 }}>{title}</h2>
-          <span aria-hidden="true" className="ico" style={{ flex: "none", width: 48, height: 48, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: dark ? "#fff" : "var(--ink)", color: dark ? "var(--ink)" : "#fff", fontSize: 20 }}>→</span>
+          <span aria-hidden="true" className="ico" style={{ flex: "none", width: 48, height: 48, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: dark ? "#fff" : "var(--ink)", color: dark ? "var(--ink)" : "#fff", fontSize: 20 }}><ArrowRight size={22} /></span>
         </div>
         <p style={{ color: dark ? "#C9C9CE" : "var(--muted)" }}>{body}</p>
       </div>
@@ -85,7 +86,7 @@ export function Printing() {
         {services.map((s, k) => (
           <article key={s.t} className="lift glow pop m-span col" style={{ animationRange: range(k, 3), gridColumn: `span ${s.span}`, background: s.bg, color: s.fg, border: `1px solid ${s.bd}`, borderRadius: 26, padding: 28, gap: 12, minHeight: 230, overflow: "clip" }}>
             <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-              <span className="ico" style={{ width: 52, height: 52, borderRadius: 16, background: s.ib, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon d={s.icon} size={26} stroke={s.ic} width={1.8} /></span>
+              <span className="ico" style={{ width: 52, height: 52, borderRadius: 16, background: s.ib, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon as={s.icon} size={26} color={s.ic} width={1.8} /></span>
               <span style={{ fontSize: 15, fontWeight: 600, opacity: 0.5 }}>0{k + 1}</span>
             </div>
             <h3 className="type" style={{ fontSize: 26, fontWeight: 700, marginTop: "auto" }}>{s.t}</h3>
@@ -114,7 +115,7 @@ export function WhyUs() {
           {why.map((w, k) => (
             <div key={w.t} className="lift glow pop col stack-card" style={{ top: 110 + k * 22, animationRange: "entry 0% cover 40%", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 28, padding: 34, gap: 14, minHeight: 220, justifyContent: "flex-end" }}>
               <span style={{ position: "absolute", right: 22, top: 20, fontSize: 15, fontWeight: 600, color: "#A9A9AE" }}>0{k + 1}</span>
-              <span className="ico" style={{ width: 54, height: 54, borderRadius: 16, background: w.bg, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon d={w.icon} size={26} stroke={w.ic} width={1.9} /></span>
+              <span className="ico" style={{ width: 54, height: 54, borderRadius: 16, background: w.bg, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon as={w.icon} size={26} color={w.ic} width={1.9} /></span>
               <h3 className="type" style={{ fontSize: 24, fontWeight: 700 }}>{w.t}</h3>
               <p className="lead" style={{ fontSize: 17 }}>{w.d}</p>
             </div>
@@ -155,7 +156,7 @@ export function Machines() {
         <div className="grid g3" style={{ gap: 12 }}>
           {machines.map((m, k) => (
             <div key={m.t} className="flip lift col" style={{ animationRange: range(k, 3), background: "#151518", border: "1px solid #26262B", borderRadius: 22, padding: 22, gap: 6 }}>
-              <span className="dot" style={{ background: m.c }} />
+              <span className="ico m-ico" style={{ color: m.c }}><Icon as={m.icon} size={23} width={1.8} /></span>
               <b style={{ fontSize: 19, fontWeight: 600 }}>{m.t}</b>
               <span style={{ fontSize: 16, color: "#A9A9AE" }}>{m.d}</span>
             </div>
@@ -166,7 +167,7 @@ export function Machines() {
           <ol className="m-g2" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 10, listStyle: "none", margin: 0, padding: 0 }}>
             {visitSteps.map((v, k) => (
               <li key={v.t} className="pop col" style={{ animationRange: range(k, 4), borderTop: `3px solid ${v.c}`, paddingTop: 14, gap: 4 }}>
-                <span style={{ fontSize: 14, color: "#A9A9AE" }}>Step {k + 1}</span>
+                <span className="row" style={{ gap: 8, fontSize: 14, color: "#A9A9AE" }}><Icon as={v.icon} size={18} color={v.c} />Step {k + 1}</span>
                 <b style={{ fontSize: 18, fontWeight: 600 }}>{v.t}</b>
                 <span style={{ fontSize: 15, color: "#A9A9AE" }}>{v.d}</span>
               </li>
@@ -177,7 +178,7 @@ export function Machines() {
           <div className="row" style={{ gap: 8 }}>
             {areas.map((a) => <span key={a} style={{ border: "1px solid #33333A", borderRadius: 999, padding: "8px 14px", fontSize: 15 }}>{a}</span>)}
           </div>
-          <Btn href={links.machineQuote} external variant="light">Call for a machine quote <span className="ar">→</span></Btn>
+          <Btn href={links.machineQuote} external variant="light">Get a machine quote <ArrowUpRight className="ar" size={18} aria-hidden="true" /></Btn>
         </div>
       </div>
     </section>
@@ -226,7 +227,7 @@ export function Reviews() {
               <div style={{ color: "var(--y)", letterSpacing: 3, fontSize: 22, marginTop: 6 }}>★★★★★</div>
               <div style={{ color: "#C9C9CE", marginTop: 4 }}>from {site.rating.count} reviews</div>
             </div>
-            <Btn href={links.directions} external variant="light" style={{ minHeight: 50 }}>Read on Google <span className="ar">→</span></Btn>
+            <Btn href={links.directions} external variant="light" style={{ minHeight: 50 }}>Read on Google <ArrowUpRight className="ar" size={18} aria-hidden="true" /></Btn>
           </div>
           <figure className="lift glow flip m-span col" style={{ gridColumn: "span 2", margin: 0, background: "#F8EAF4", border: "1px solid #EBD3E3", borderRadius: 28, padding: 36, justifyContent: "space-between", gap: 20 }}>
             <span aria-hidden="true" className="serif" style={{ fontSize: 96, lineHeight: 0.5, color: M }}>“</span>
@@ -256,8 +257,8 @@ export function StepsFaq() {
             <li aria-hidden="true" style={{ position: "absolute", left: 43, top: 40, bottom: 40, width: 3, background: "var(--line)", display: "flex" }}><span className="vbar" style={{ flex: 1, background: "linear-gradient(var(--c),var(--m),var(--y))" }} /></li>
             {steps.map((st, k) => (
               <li key={st.t} className="pop card" style={{ animationRange: `entry ${k * 10}% cover ${30 + k * 10}%`, position: "relative", display: "flex", gap: 18, alignItems: "flex-start", borderRadius: 20, padding: 20 }}>
-                <span style={{ flex: "none", width: 48, height: 48, borderRadius: "50%", background: st.c, color: st.fg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 20 }}>{k + 1}</span>
-                <div><h3 style={{ fontSize: 21, fontWeight: 600 }}>{st.t}</h3><p className="lead" style={{ marginTop: 4, fontSize: 17 }}>{st.d}</p></div>
+                <span style={{ flex: "none", width: 48, height: 48, borderRadius: "50%", background: st.c, color: st.fg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 20 }}><Icon as={st.icon} size={22} width={2} /></span>
+                <div><span style={{ fontSize: 13, fontWeight: 600, color: "var(--m)" }}>Step {k + 1}</span><h3 style={{ fontSize: 21, fontWeight: 600 }}>{st.t}</h3><p className="lead" style={{ marginTop: 4, fontSize: 17 }}>{st.d}</p></div>
               </li>
             ))}
           </ol>
@@ -283,7 +284,7 @@ export function FinalCta() {
         </div>
         <div className="row" style={{ position: "relative", gap: 12 }}>
           <Btn href={links.whatsapp} external variant="light"><ChatIcon />WhatsApp your file</Btn>
-          <Btn href={links.call} variant="ghost">Call now</Btn>
+          <Btn href={links.call} variant="ghost"><Icon as={icons.phone} size={19} />Call now</Btn>
         </div>
       </div>
     </section>
@@ -304,8 +305,8 @@ export function Visit() {
           <h2 className="type m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Visit us on Pudupet Road</h2>
           <address className="lead" style={{ fontStyle: "normal", fontSize: 18 }}>{site.name}<br />{a.street}<br />{a.city}, {a.region} – {a.postalCode}
             <span className="col" style={{ marginTop: 12, gap: 4, fontSize: 17 }}>
-              <span>Phone / WhatsApp: <a href={links.call} style={{ fontWeight: 600 }}>{site.phoneDisplay}</a></span>
-              <span>Email: <a href={links.email} style={{ fontWeight: 600, wordBreak: "break-all" }}>{site.email}</a></span>
+              <span className="row" style={{ gap: 8 }}><Icon as={icons.phone} size={17} color="var(--m)" />Phone / WhatsApp: <a href={links.call} style={{ fontWeight: 600 }}>{site.phoneDisplay}</a></span>
+              <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}><Icon as={icons.mail} size={17} color="var(--m)" />Email: <a href={links.email} style={{ fontWeight: 600, wordBreak: "break-all" }}>{site.email}</a></span>
             </span>
           </address>
           <dl style={{ borderTop: "1px solid var(--line)", margin: 0 }}>
@@ -314,9 +315,9 @@ export function Visit() {
             ))}
           </dl>
           <div className="row" style={{ gap: 10 }}>
-            <Btn href={links.call}>Call {site.phoneDisplay}</Btn>
-            <Btn href={links.whatsapp} external variant="green">WhatsApp</Btn>
-            <Btn href={links.directions} external variant="outline">Directions</Btn>
+            <Btn href={links.call}><Icon as={icons.phone} size={19} />Call {site.phoneDisplay}</Btn>
+            <Btn href={links.whatsapp} external variant="green"><ChatIcon />WhatsApp</Btn>
+            <Btn href={links.directions} external variant="outline"><Icon as={icons.pin} size={19} />Directions</Btn>
           </div>
         </div>
       </div>
