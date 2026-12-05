@@ -33,7 +33,7 @@ export function Stats() {
       <div className="m-g2 card" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", overflow: "clip" }}>
         {cells.map((c, k) => (
           <div key={c.l} className="pop stat" style={{ animationRange: `entry ${k * 6}% cover ${25 + k * 6}%`, padding: 30, borderRight: k < 3 ? "1px solid var(--line)" : undefined }}>
-            <div style={big}>{c.v}</div>
+            <div className="stat-num" style={big}>{c.v}</div>
             <div style={{ color: "var(--dim)", marginTop: 6 }}>{c.l}</div>
           </div>
         ))}
@@ -44,8 +44,8 @@ export function Stats() {
 
 function PathCard({ href, dark, photo, tag, title, body, img }: { href: string; dark?: boolean; photo: string; tag: string; title: string; body: string; img: string }) {
   return (
-    <a className="lift glow pop col" href={href} style={{ animationRange: dark ? "entry 6% cover 34%" : "entry 0% cover 28%", textDecoration: "none", color: dark ? "#fff" : "var(--ink)", background: dark ? "var(--ink)" : "#fff", border: `1px solid ${dark ? "var(--ink)" : "var(--line)"}`, borderRadius: 32, padding: 14 }}>
-      <div className="imgz" role="img" aria-label={photo} style={{ height: 220, borderRadius: 22, background: `${dark ? "#1A1A1E" : "#F8EAF4"} url(${img}) center/cover`, display: "flex", alignItems: "flex-end", padding: 14 }}>
+    <a className={`lift glow ${dark ? "from-r" : "from-l"} col`} href={href} style={{ animationRange: dark ? "entry 6% cover 34%" : "entry 0% cover 28%", textDecoration: "none", color: dark ? "#fff" : "var(--ink)", background: dark ? "var(--ink)" : "#fff", border: `1px solid ${dark ? "var(--ink)" : "var(--line)"}`, borderRadius: 32, padding: 14 }}>
+      <div className="imgz kb" role="img" aria-label={photo} style={{ height: 220, borderRadius: 22, background: `${dark ? "#1A1A1E" : "#F8EAF4"} url(${img}) center/cover`, display: "flex", alignItems: "flex-end", padding: 14 }}>
         <span className="pill" style={{ color: "var(--ink)" }}>{photo}</span>
       </div>
       <div className="m-pad col" style={{ padding: "26px 22px 18px", gap: 10 }}>
@@ -112,7 +112,7 @@ export function WhyUs() {
         </div>
         <div className="col" style={{ flex: "1 1 520px", minWidth: 0, gap: 18 }}>
           {why.map((w, k) => (
-            <div key={w.t} className="lift glow pop col" style={{ animationRange: "entry 0% cover 40%", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 28, padding: 34, gap: 14, minHeight: 220, justifyContent: "flex-end" }}>
+            <div key={w.t} className="lift glow pop col stack-card" style={{ top: 110 + k * 22, animationRange: "entry 0% cover 40%", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 28, padding: 34, gap: 14, minHeight: 220, justifyContent: "flex-end" }}>
               <span style={{ position: "absolute", right: 22, top: 20, fontSize: 15, fontWeight: 600, color: "#A9A9AE" }}>0{k + 1}</span>
               <span className="ico" style={{ width: 54, height: 54, borderRadius: 16, background: w.bg, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon d={w.icon} size={26} stroke={w.ic} width={1.9} /></span>
               <h3 className="type" style={{ fontSize: 24, fontWeight: 700 }}>{w.t}</h3>
@@ -154,7 +154,7 @@ export function Machines() {
         </div>
         <div className="grid g3" style={{ gap: 12 }}>
           {machines.map((m, k) => (
-            <div key={m.t} className="pop lift col" style={{ animationRange: range(k, 3), background: "#151518", border: "1px solid #26262B", borderRadius: 22, padding: 22, gap: 6 }}>
+            <div key={m.t} className="flip lift col" style={{ animationRange: range(k, 3), background: "#151518", border: "1px solid #26262B", borderRadius: 22, padding: 22, gap: 6 }}>
               <span className="dot" style={{ background: m.c }} />
               <b style={{ fontSize: 19, fontWeight: 600 }}>{m.t}</b>
               <span style={{ fontSize: 16, color: "#A9A9AE" }}>{m.d}</span>
@@ -188,11 +188,10 @@ export function Story() {
   return (
     <section id="story" className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
       <div className="grid g2" style={{ gap: 56, alignItems: "center" }}>
-        <div className="pop m-photo" role="img" aria-label="Founder of Aruna Xerox at the counter" style={{ animationRange: "entry 0% cover 30%", minHeight: 480, borderRadius: 32, background: "#ECE8E0 url(/assets/images/iso_shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
-          <Leaf size={180} color="var(--y)" style={{ position: "absolute", left: -40, top: -40, opacity: 0.5 }} />
-          <span className="pill" style={{ position: "relative" }}>Owner at the counter</span>
+        <div className="wipe kb m-photo" role="img" aria-label="Inside Aruna Xerox, Pudupet Road, Tirupattur" style={{ animationRange: "entry 0% cover 30%", minHeight: 480, borderRadius: 32, background: "#ECE8E0 url(/assets/images/iso_shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
+                    <span className="pill" style={{ position: "relative" }}>Inside our shop</span>
         </div>
-        <div className="rv col" style={{ gap: 20 }}>
+        <div className="from-r col" style={{ gap: 20 }}>
           <Eyebrow>04 — Our story</Eyebrow>
           <h2 className="type h2">Honest service <span className="serif" style={{ color: M }}>since {site.since}</span></h2>
           <p className="type lead">What started as a small xerox counter on Pudupet Road is now the shop students, colleges, schools and government offices trust — and the team xerox shops call when their machines need care.</p>
@@ -229,7 +228,7 @@ export function Reviews() {
             </div>
             <Btn href={links.directions} external variant="light" style={{ minHeight: 50 }}>Read on Google <span className="ar">→</span></Btn>
           </div>
-          <figure className="lift glow pop m-span col" style={{ animationRange: "entry 6% cover 34%", gridColumn: "span 2", margin: 0, background: "#F8EAF4", border: "1px solid #EBD3E3", borderRadius: 28, padding: 36, justifyContent: "space-between", gap: 20 }}>
+          <figure className="lift glow flip m-span col" style={{ gridColumn: "span 2", margin: 0, background: "#F8EAF4", border: "1px solid #EBD3E3", borderRadius: 28, padding: 36, justifyContent: "space-between", gap: 20 }}>
             <span aria-hidden="true" className="serif" style={{ fontSize: 96, lineHeight: 0.5, color: M }}>“</span>
             <blockquote className="type" style={{ margin: 0, fontSize: 36, fontWeight: 600, letterSpacing: "-.02em", lineHeight: 1.2 }}>Cheapest rate, good customer support.</blockquote>
             <figcaption className="row" style={{ gap: 10, color: "var(--dim)", fontSize: 15 }}>{stars} Google review</figcaption>
@@ -251,7 +250,7 @@ export function StepsFaq() {
   return (
     <section className="wrap sec-pad sec">
       <div className="grid g2" style={{ gap: 48, alignItems: "start" }}>
-        <div className="rv col" style={{ gap: 24 }}>
+        <div className="from-l col" style={{ gap: 24 }}>
           <h2 className="type m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Print from your phone in 3 easy steps</h2>
           <ol className="col" style={{ listStyle: "none", margin: 0, padding: 0, gap: 12, position: "relative" }}>
             <li aria-hidden="true" style={{ position: "absolute", left: 43, top: 40, bottom: 40, width: 3, background: "var(--line)", display: "flex" }}><span className="vbar" style={{ flex: 1, background: "linear-gradient(var(--c),var(--m),var(--y))" }} /></li>
@@ -263,7 +262,7 @@ export function StepsFaq() {
             ))}
           </ol>
         </div>
-        <div id="faq" className="rv col" style={{ gap: 24 }}>
+        <div id="faq" className="from-r col" style={{ gap: 24 }}>
           <h2 className="type m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Frequently asked questions</h2>
           <Faq />
         </div>
@@ -276,8 +275,8 @@ export function FinalCta() {
   return (
     <section className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
       <div className="zoom m-pad row" style={{ background: M, color: "#fff", borderRadius: 36, padding: 64, gap: 32, justifyContent: "space-between", position: "relative", overflow: "clip" }}>
-        <Leaf size={220} color="var(--y)" style={{ position: "absolute", right: -50, top: -60, opacity: 0.9, animation: "bob 7s ease-in-out infinite" }} />
-        <Leaf size={140} color="var(--c)" style={{ position: "absolute", right: 190, bottom: -60, opacity: 0.9, animation: "bob 6s ease-in-out infinite 1s" }} />
+        <Leaf className="spin-scroll" size={220} color="var(--y)" style={{ position: "absolute", right: -50, top: -60, opacity: 0.9, animation: "bob 7s ease-in-out infinite" }} />
+        <Leaf className="m-hide spin-scroll" size={140} color="var(--c)" style={{ position: "absolute", right: 190, bottom: -60, opacity: 0.9, animation: "bob 6s ease-in-out infinite 1s" }} />
         <div className="col" style={{ position: "relative", gap: 12, maxWidth: 640 }}>
           <h2 className="type m-h2" style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-.04em", lineHeight: 1.02 }}>Your file is one message away.</h2>
           <p style={{ fontSize: 19, color: "#F6E3F0" }}>Send it on WhatsApp now — it’ll be ready when you arrive.</p>
@@ -296,11 +295,11 @@ export function Visit() {
   return (
     <section id="visit" className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
       <div className="grid g2" style={{ gap: 16 }}>
-        <div className="pop m-photo" style={{ animationRange: "entry 0% cover 28%", minHeight: 460, borderRadius: 32, overflow: "clip", border: "1px solid #E1E6E6", background: "#EEF1F1" }}>
+        <div className="from-l m-photo" style={{ minHeight: 460, borderRadius: 32, overflow: "clip", border: "1px solid #E1E6E6", background: "#EEF1F1" }}>
           <iframe title="Map showing Aruna Xerox opposite KVB Bank, Pudupet Road, Tirupattur" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=Aruna+Xerox+Pudupet+Road+Tirupattur&output=embed" style={{ width: "100%", height: "100%", minHeight: 460, border: 0, display: "block" }} />
         </div>
-        <div className="pop m-pad card col" style={{ animationRange: "entry 6% cover 34%", borderRadius: 32, padding: 40, gap: 22 }}>
+        <div className="from-r m-pad card col" style={{ borderRadius: 32, padding: 40, gap: 22 }}>
           <span className="row" style={{ alignSelf: "flex-start", gap: 8, background: "#E8F7EE", color: "#1B7F45", borderRadius: 999, padding: "7px 14px", fontSize: 15, fontWeight: 600 }}><span className="dot" style={{ width: 8, height: 8, background: "var(--wa)" }} />Open every day from {h.open}</span>
           <h2 className="type m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Visit us on Pudupet Road</h2>
           <address className="lead" style={{ fontStyle: "normal", fontSize: 18 }}>{site.name}<br />{a.street}<br />{a.city}, {a.region} – {a.postalCode}

@@ -31,7 +31,7 @@ export default function Header() {
       <header className="hdr" style={{ position: "sticky", top: 0, zIndex: 30, background: "rgba(250,250,247,.86)", backdropFilter: "saturate(180%) blur(12px)", borderBottom: "1px solid var(--line)" }}>
         <div className="wrap row" style={{ paddingBlock: 12, gap: 14, justifyContent: "space-between" }}>
           <a href="#top" aria-label="Aruna Xerox home">
-            <Image src="/assets/images/logo.png" alt="Aruna Xerox logo" width={46} height={46} priority style={{ height: 46, width: "auto" }} />
+            <Image src="/assets/images/logo-aruna.png" alt="Aruna Xerox" width={520} height={148} priority sizes="170px" style={{ height: 48, width: "auto", mixBlendMode: "multiply" }} />
           </a>
           <nav className="m-scroll row" aria-label="Main" style={{ gap: 30, fontSize: 16, fontWeight: 500 }}>
             {nav.map((n) => (

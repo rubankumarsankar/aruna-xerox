@@ -45,7 +45,8 @@ export default function TypeOnScroll() {
         }
         node.replaceWith(frag);
       }
-      el.style.setProperty("--type-dur", `${Math.round(i * step)}ms`);
+      el.style.setProperty("--step", `${Math.max(Math.round(step), 16)}ms`);
+      el.querySelectorAll(".ch").item(i - 1)?.classList.add("last");
       el.setAttribute("data-typed", "ready");
     }
 

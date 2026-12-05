@@ -14,6 +14,19 @@ export const site = {
   },
   hours: { open: "6:30 AM", close: "9:15 PM", open24: "06:30", close24: "21:15", sunOpen: "6:15 AM", sunOpen24: "06:15" },
   rating: { value: 4.5, count: 28 },
+  reviews: ["Cheapest rate, good customer support.", "You can save money, genuine price."],
+  title: "Aruna Xerox Tirupattur | Xerox, Printing, Binding & Xerox Machine Service",
+  description:
+    "Aruna Xerox & Services — Tirupattur's trusted xerox shop since 2010 on Pudupet Road, opp. KVB Bank. Xerox, colour printing, spiral binding, lamination, passport photos, TNPSC & B.Ed notes printing, plus xerox machine sales, repair and AMC across Tirupattur, Vellore, Krishnagiri and Dharmapuri. Rated 4.5★ on Google.",
+  keywords: [
+    "Aruna Xerox", "Aruna Xerox Tirupattur", "Aruna Xerox and Services", "xerox shop in Tirupattur",
+    "xerox near me Tirupattur", "printing shop Tirupattur", "colour printing Tirupattur", "spiral binding Tirupattur",
+    "lamination Tirupattur", "passport photo Tirupattur", "TNPSC notes printing", "B.Ed record printing",
+    "xerox machine sales Tirupattur", "xerox machine service Vellore", "photocopier repair Krishnagiri",
+    "copier AMC Dharmapuri", "refurbished xerox machine", "Pudupet Road xerox", "Tirupathur xerox", "Tiruppattur printing",
+  ],
+  // Add the shop's public profiles (Google Business, Justdial, Facebook, Instagram) to strengthen brand signals.
+  sameAs: [] as string[],
   since: 2010,
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aruna+Xerox+Pudupet+Road+Tirupattur",
 } as const;

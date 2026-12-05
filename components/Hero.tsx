@@ -17,17 +17,18 @@ export default function Hero() {
       <Leaf className="m-hide" size={34} color="var(--m)" style={{ position: "absolute", right: 60, top: 110, animation: "bob 7s ease-in-out infinite .8s" }} />
       <Leaf className="m-hide" size={24} color="var(--y)" style={{ position: "absolute", right: 120, top: 300, animation: "bob 5s ease-in-out infinite 1.4s" }} />
 
-      <div className="col" style={{ position: "relative", alignItems: "center", textAlign: "center", gap: 22 }}>
+      <div className="col hero-out" style={{ position: "relative", alignItems: "center", textAlign: "center", gap: 22 }}>
         <span className="up row" style={{ gap: 10, background: "#fff", border: "1px solid var(--line)", borderRadius: 999, padding: "7px 16px 7px 8px", fontSize: 15, fontWeight: 500 }}>
           <span style={{ display: "flex" }}>
             {["var(--c)", "var(--m)", "var(--y)"].map((c, i) => (
               <span key={c} style={{ width: 20, height: 20, borderRadius: "50%", background: c, marginLeft: i ? -6 : 0, mixBlendMode: "multiply" }} />
             ))}
           </span>
-          Aruna Xerox · Trusted since {site.since}
+          Aruna Xerox · Tirupattur’s xerox shop since {site.since}
         </span>
 
         <h1 className="m-h1 col" style={{ fontSize: 96, fontWeight: 800, letterSpacing: "-.05em", lineHeight: 0.98, alignItems: "center", gap: 6 }}>
+          <span className="sr-only">Aruna Xerox Tirupattur — xerox, printing &amp; binding: </span>
           <span className="row" style={{ gap: "0 .22em", justifyContent: "center" }}>
             {([["Xerox", "var(--c)"], ["Print", "var(--m)"], ["Bind", "#E3D600"]] as const).map(([w, c], i) => (
               <span key={w} className="prtt" style={{ display: "inline-block", animationDelay: `${0.06 + i * 0.08}s` }}>
@@ -59,7 +60,7 @@ export default function Hero() {
 
       {/* Bento */}
       <div className="grid g4 m-rows" style={{ position: "relative", gridTemplateRows: "repeat(2, minmax(0, 180px))" }}>
-        <div className="up m-span m-photo" role="img" aria-label="Aruna Xerox and Services shop on Pudupet Road, Tirupattur"
+        <div className="up kb m-span m-photo" role="img" aria-label="Aruna Xerox and Services shop on Pudupet Road, Tirupattur"
           style={{ animationDelay: ".4s", gridColumn: "span 2", gridRow: "span 2", borderRadius: 28, background: "#ECE8E0 url(/assets/images/shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
           <span className="pill">Shop front, 60 Pudupet Road</span>
           <div className="m-hide col" style={{ position: "absolute", right: 18, top: 18, width: 250, background: "rgba(255,255,255,.82)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,.9)", borderRadius: 20, padding: 16, gap: 10, boxShadow: "0 20px 40px -24px rgba(0,0,0,.4)" }}>

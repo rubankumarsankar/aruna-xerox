@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import SmoothScroll from "@/components/SmoothScroll";
 import TypeOnScroll from "@/components/TypeOnScroll";
 import {
   EditorialBand, FinalCta, Machines, Marquee, Paths, Printing,
@@ -28,6 +29,7 @@ export default function Home() {
       </main>
       <Footer />
       <TypeOnScroll />
+      <SmoothScroll />
     </div>
   );
 }

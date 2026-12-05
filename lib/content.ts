@@ -88,6 +88,8 @@ export const steps: { t: string; d: string; c: string; fg: string }[] = [
 ];
 
 export const faqs: { q: string; a: string }[] = [
+  { q: "Where is Aruna Xerox in Tirupattur?", a: `Aruna Xerox & Services is at ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode} — on Pudupet Road, opposite KVB Bank.` },
+  { q: "What is the Aruna Xerox phone and WhatsApp number?", a: `Call or WhatsApp ${site.phoneDisplay}. You can also email ${site.email}.` },
   { q: "What time does Aruna Xerox open?", a: `Monday to Saturday ${site.hours.open} – ${site.hours.close}, and Sunday from ${site.hours.sunOpen} – ${site.hours.close}. Print before college or office.` },
   { q: "Can I send my file on WhatsApp for printing?", a: `Yes. WhatsApp it to ${site.phoneDisplay} (or email ${site.email}) with copies and options. We tell you when it’s ready.` },
   { q: "How fast will my work be ready?", a: "Most xerox and print jobs are ready while you wait. Binding usually takes [TIME]." },
