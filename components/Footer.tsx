@@ -20,7 +20,7 @@ export default function Footer() {
         </div>
         <div className="wrap m-sec col" style={{ padding: "72px 24px 32px", gap: 44 }}>
           <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end", gap: 24, borderBottom: "1px solid #26262B", paddingBottom: 40 }}>
-            <h2 className="clip m-h2" style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-.04em", color: "#fff", maxWidth: 640 }}>
+            <h2 className="type m-h2" style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-.04em", color: "#fff", maxWidth: 640 }}>
               Xerox. Print. Bind. <span className="serif" style={{ color: "var(--m)" }}>Since {site.since}.</span>
             </h2>
             <Btn href={links.whatsapp} external variant="magenta">Send your file <span className="ar">→</span></Btn>

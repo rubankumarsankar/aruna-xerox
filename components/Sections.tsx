@@ -51,7 +51,7 @@ function PathCard({ href, dark, photo, tag, title, body, img }: { href: string; 
       <div className="m-pad col" style={{ padding: "26px 22px 18px", gap: 10 }}>
         <span style={{ fontSize: 15, fontWeight: 600, color: dark ? C : M }}>{tag}</span>
         <div className="row" style={{ flexWrap: "nowrap", justifyContent: "space-between", gap: 16 }}>
-          <h2 className="clip m-h2" style={{ fontSize: 34, fontWeight: 700 }}>{title}</h2>
+          <h2 className="type m-h2" style={{ fontSize: 34, fontWeight: 700 }}>{title}</h2>
           <span aria-hidden="true" className="ico" style={{ flex: "none", width: 48, height: 48, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: dark ? "#fff" : "var(--ink)", color: dark ? "var(--ink)" : "#fff", fontSize: 20 }}>→</span>
         </div>
         <p style={{ color: dark ? "#C9C9CE" : "var(--muted)" }}>{body}</p>
@@ -77,9 +77,9 @@ export function Printing() {
       <div className="rv row" style={{ justifyContent: "space-between", alignItems: "flex-end", gap: 20 }}>
         <div className="col" style={{ gap: 10, maxWidth: 660 }}>
           <Eyebrow>01 — Printing &amp; binding</Eyebrow>
-          <h2 className="clip h2">Everything paper, <span className="serif" style={{ color: M }}>done right.</span></h2>
+          <h2 className="type h2">Everything paper, <span className="serif" style={{ color: M }}>done right.</span></h2>
         </div>
-        <p className="txt lead" style={{ maxWidth: 400 }}>Walk in with a pen drive or send your file on WhatsApp. One page or a full book — printed sharp, bound neat.</p>
+        <p className="type lead" style={{ maxWidth: 400 }}>Walk in with a pen drive or send your file on WhatsApp. One page or a full book — printed sharp, bound neat.</p>
       </div>
       <div className="grid g3">
         {services.map((s, k) => (
@@ -88,7 +88,7 @@ export function Printing() {
               <span className="ico" style={{ width: 52, height: 52, borderRadius: 16, background: s.ib, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon d={s.icon} size={26} stroke={s.ic} width={1.8} /></span>
               <span style={{ fontSize: 15, fontWeight: 600, opacity: 0.5 }}>0{k + 1}</span>
             </div>
-            <h3 style={{ fontSize: 26, fontWeight: 700, marginTop: "auto" }}>{s.t}</h3>
+            <h3 className="type" style={{ fontSize: 26, fontWeight: 700, marginTop: "auto" }}>{s.t}</h3>
             <p style={{ fontSize: 17, opacity: 0.85 }}>{s.d}</p>
             <span style={{ alignSelf: "flex-start", borderRadius: 999, padding: "6px 12px", fontSize: 14, fontWeight: 600, background: s.pb }}>{s.p}</span>
           </article>
@@ -104,10 +104,10 @@ export function WhyUs() {
       <div className="wrap m-sec row" style={{ paddingBlock: 120, gap: 64, alignItems: "flex-start" }}>
         <div className="rv m-unstick col" style={{ position: "sticky", top: 140, flex: "1 1 420px", minWidth: 0, gap: 20 }}>
           <Eyebrow>02 — Why people choose us</Eyebrow>
-          <h2 className="clip m-h2" style={{ fontSize: 64, fontWeight: 800, letterSpacing: "-.045em", lineHeight: 1 }}>
+          <h2 className="type m-h2" style={{ fontSize: 64, fontWeight: 800, letterSpacing: "-.045em", lineHeight: 1 }}>
             Send it.<br />We print it.<br /><span className="serif" style={{ color: M, fontSize: "1.08em" }}>You collect it.</span>
           </h2>
-          <p className="txt lead" style={{ maxWidth: 440 }}>That’s how simple it has been at Aruna Xerox since {site.since} — for students, schools, offices and families.</p>
+          <p className="type lead" style={{ maxWidth: 440 }}>That’s how simple it has been at Aruna Xerox since {site.since} — for students, schools, offices and families.</p>
           <Btn href={links.whatsapp} external variant="magenta" shine style={{ alignSelf: "flex-start" }}><ChatIcon />Send your file</Btn>
         </div>
         <div className="col" style={{ flex: "1 1 520px", minWidth: 0, gap: 18 }}>
@@ -115,7 +115,7 @@ export function WhyUs() {
             <div key={w.t} className="lift glow pop col" style={{ animationRange: "entry 0% cover 40%", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 28, padding: 34, gap: 14, minHeight: 220, justifyContent: "flex-end" }}>
               <span style={{ position: "absolute", right: 22, top: 20, fontSize: 15, fontWeight: 600, color: "#A9A9AE" }}>0{k + 1}</span>
               <span className="ico" style={{ width: 54, height: 54, borderRadius: 16, background: w.bg, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon d={w.icon} size={26} stroke={w.ic} width={1.9} /></span>
-              <h3 style={{ fontSize: 24, fontWeight: 700 }}>{w.t}</h3>
+              <h3 className="type" style={{ fontSize: 24, fontWeight: 700 }}>{w.t}</h3>
               <p className="lead" style={{ fontSize: 17 }}>{w.d}</p>
             </div>
           ))}
@@ -149,8 +149,8 @@ export function Machines() {
         </div>
         <div className="col" style={{ gap: 14, maxWidth: 760 }}>
           <Eyebrow color={C}>03 — Xerox machines</Eyebrow>
-          <h2 className="clip h2">Xerox machine sales &amp; service, <span className="serif" style={{ color: C }}>within 100 km.</span></h2>
-          <p className="txt" style={{ color: "#C9C9CE" }}>Starting a xerox shop or need a copier for your office? We sell new and refurbished machines, and repair and maintain them with toner and spare parts. Running copiers every day since {site.since} — we know them inside out.</p>
+          <h2 className="type h2">Xerox machine sales &amp; service, <span className="serif" style={{ color: C }}>within 100 km.</span></h2>
+          <p className="type" style={{ color: "#C9C9CE" }}>Starting a xerox shop or need a copier for your office? We sell new and refurbished machines, and repair and maintain them with toner and spare parts. Running copiers every day since {site.since} — we know them inside out.</p>
         </div>
         <div className="grid g3" style={{ gap: 12 }}>
           {machines.map((m, k) => (
@@ -194,8 +194,8 @@ export function Story() {
         </div>
         <div className="rv col" style={{ gap: 20 }}>
           <Eyebrow>04 — Our story</Eyebrow>
-          <h2 className="clip h2">Honest service <span className="serif" style={{ color: M }}>since {site.since}</span></h2>
-          <p className="txt lead">What started as a small xerox counter on Pudupet Road is now the shop students, colleges, schools and government offices trust — and the team xerox shops call when their machines need care.</p>
+          <h2 className="type h2">Honest service <span className="serif" style={{ color: M }}>since {site.since}</span></h2>
+          <p className="type lead">What started as a small xerox counter on Pudupet Road is now the shop students, colleges, schools and government offices trust — and the team xerox shops call when their machines need care.</p>
           <ol style={{ listStyle: "none", margin: "8px 0 0", padding: 0, position: "relative" }}>
             <li aria-hidden="true" style={{ position: "absolute", left: 9, top: 12, bottom: 12, width: 2, background: "var(--line)", display: "flex" }}><span className="vbar" style={{ flex: 1, background: "linear-gradient(var(--c),var(--m),var(--y))" }} /></li>
             {timeline.map((t, k) => (
@@ -217,7 +217,7 @@ export function Reviews() {
       <div className="wrap sec-pad col" style={{ gap: 36 }}>
         <div className="rv col" style={{ gap: 10 }}>
           <Eyebrow>05 — Reviews</Eyebrow>
-          <h2 className="clip h2">What our customers <span className="serif" style={{ color: M }}>say</span></h2>
+          <h2 className="type h2">What our customers <span className="serif" style={{ color: M }}>say</span></h2>
         </div>
         <div className="grid g3">
           <div className="pop m-span col" style={{ animationRange: "entry 0% cover 28%", background: "var(--ink)", color: "#fff", borderRadius: 28, padding: 32, justifyContent: "space-between", gap: 18 }}>
@@ -231,13 +231,13 @@ export function Reviews() {
           </div>
           <figure className="lift glow pop m-span col" style={{ animationRange: "entry 6% cover 34%", gridColumn: "span 2", margin: 0, background: "#F8EAF4", border: "1px solid #EBD3E3", borderRadius: 28, padding: 36, justifyContent: "space-between", gap: 20 }}>
             <span aria-hidden="true" className="serif" style={{ fontSize: 96, lineHeight: 0.5, color: M }}>“</span>
-            <blockquote style={{ margin: 0, fontSize: 36, fontWeight: 600, letterSpacing: "-.02em", lineHeight: 1.2 }}>Cheapest rate, good customer support.</blockquote>
+            <blockquote className="type" style={{ margin: 0, fontSize: 36, fontWeight: 600, letterSpacing: "-.02em", lineHeight: 1.2 }}>Cheapest rate, good customer support.</blockquote>
             <figcaption className="row" style={{ gap: 10, color: "var(--dim)", fontSize: 15 }}>{stars} Google review</figcaption>
           </figure>
           {reviews.map((r, k) => (
             <figure key={r.q} className="lift glow pop m-span col" style={{ animationRange: `entry ${k * 6}% cover ${28 + k * 6}%`, gridColumn: `span ${r.span}`, margin: 0, background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 28, padding: 28, gap: 14 }}>
               {stars}
-              <blockquote style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1.35 }}>{r.q}</blockquote>
+              <blockquote className="type" style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-.01em", lineHeight: 1.35 }}>{r.q}</blockquote>
               <figcaption className="row" style={{ gap: 10, fontSize: 15, color: "var(--dim)", marginTop: "auto" }}><span style={{ width: 28, height: 28, borderRadius: "50%", background: r.c }} />Google review</figcaption>
             </figure>
           ))}
@@ -252,7 +252,7 @@ export function StepsFaq() {
     <section className="wrap sec-pad sec">
       <div className="grid g2" style={{ gap: 48, alignItems: "start" }}>
         <div className="rv col" style={{ gap: 24 }}>
-          <h2 className="clip m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Print from your phone in 3 easy steps</h2>
+          <h2 className="type m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Print from your phone in 3 easy steps</h2>
           <ol className="col" style={{ listStyle: "none", margin: 0, padding: 0, gap: 12, position: "relative" }}>
             <li aria-hidden="true" style={{ position: "absolute", left: 43, top: 40, bottom: 40, width: 3, background: "var(--line)", display: "flex" }}><span className="vbar" style={{ flex: 1, background: "linear-gradient(var(--c),var(--m),var(--y))" }} /></li>
             {steps.map((st, k) => (
@@ -264,7 +264,7 @@ export function StepsFaq() {
           </ol>
         </div>
         <div id="faq" className="rv col" style={{ gap: 24 }}>
-          <h2 className="clip m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Frequently asked questions</h2>
+          <h2 className="type m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Frequently asked questions</h2>
           <Faq />
         </div>
       </div>
@@ -279,7 +279,7 @@ export function FinalCta() {
         <Leaf size={220} color="var(--y)" style={{ position: "absolute", right: -50, top: -60, opacity: 0.9, animation: "bob 7s ease-in-out infinite" }} />
         <Leaf size={140} color="var(--c)" style={{ position: "absolute", right: 190, bottom: -60, opacity: 0.9, animation: "bob 6s ease-in-out infinite 1s" }} />
         <div className="col" style={{ position: "relative", gap: 12, maxWidth: 640 }}>
-          <h2 className="clip m-h2" style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-.04em", lineHeight: 1.02 }}>Your file is one message away.</h2>
+          <h2 className="type m-h2" style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-.04em", lineHeight: 1.02 }}>Your file is one message away.</h2>
           <p style={{ fontSize: 19, color: "#F6E3F0" }}>Send it on WhatsApp now — it’ll be ready when you arrive.</p>
         </div>
         <div className="row" style={{ position: "relative", gap: 12 }}>
@@ -302,7 +302,7 @@ export function Visit() {
         </div>
         <div className="pop m-pad card col" style={{ animationRange: "entry 6% cover 34%", borderRadius: 32, padding: 40, gap: 22 }}>
           <span className="row" style={{ alignSelf: "flex-start", gap: 8, background: "#E8F7EE", color: "#1B7F45", borderRadius: 999, padding: "7px 14px", fontSize: 15, fontWeight: 600 }}><span className="dot" style={{ width: 8, height: 8, background: "var(--wa)" }} />Open every day from {h.open}</span>
-          <h2 className="clip m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Visit us on Pudupet Road</h2>
+          <h2 className="type m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Visit us on Pudupet Road</h2>
           <address className="lead" style={{ fontStyle: "normal", fontSize: 18 }}>{site.name}<br />{a.street}<br />{a.city}, {a.region} – {a.postalCode}
             <span className="col" style={{ marginTop: 12, gap: 4, fontSize: 17 }}>
               <span>Phone / WhatsApp: <a href={links.call} style={{ fontWeight: 600 }}>{site.phoneDisplay}</a></span>

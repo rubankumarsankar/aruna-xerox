@@ -55,6 +55,14 @@ img { display: block; }
 .faq p { padding: 0 20px 18px; color: var(--muted); font-size: 17px; }
 
 /* ---------- motion ---------- */
+/* Typewriter print-on-scroll (see components/TypeOnScroll.tsx) */
+.tw { display: inline-block; white-space: nowrap; }
+.type[data-typed="ready"] .ch { opacity: 0; }
+.type[data-typed="play"] .ch { animation: chIn .06s linear both; }
+@keyframes chIn { from { opacity: 0 } to { opacity: 1 } }
+.type[data-typed="play"]::after { content: ''; display: inline-block; width: .07em; min-width: 2px; height: .9em; margin-left: .06em; vertical-align: -.08em; background: var(--m); animation: caret .5s steps(1) infinite, caretOff 0s calc(var(--type-dur, 0ms) + .5s) forwards; }
+@keyframes caret { 50% { opacity: 0 } }
+@keyframes caretOff { to { opacity: 0; width: 0; margin: 0 } }
 @keyframes up { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
 .up { animation: up .7s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes rv { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: none } }
@@ -66,10 +74,7 @@ img { display: block; }
 .prog { transform-origin: left; animation: grow linear both; animation-timeline: scroll(root); }
 @keyframes hdr { to { background: rgba(255,255,255,.94); box-shadow: 0 12px 30px -20px rgba(0,0,0,.35) } }
 .hdr { animation: hdr linear both; animation-timeline: scroll(root); animation-range: 0px 140px; }
-@keyframes prt { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0 0 -25% 0) } }
 @keyframes scan { 0% { top: 0; opacity: 1 } 92% { opacity: 1 } 100% { top: 100%; opacity: 0 } }
-.clip { position: relative; animation: prt linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
-.clip::after { content: ''; position: absolute; left: -8px; right: -8px; top: 0; height: 3px; border-radius: 3px; background: var(--cmy); box-shadow: 0 0 14px rgba(185,81,158,.6); animation: scan linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; pointer-events: none; }
 @keyframes txtIn { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
 .txt { animation: txtIn linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
 @keyframes prtT { from { clip-path: inset(0 0 100% 0); opacity: .2 } to { clip-path: inset(0 0 -20% 0); opacity: 1 } }
