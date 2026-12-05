@@ -54,7 +54,7 @@ export default function Footer() {
               <span className="ftr-logo">
                 <Image src="/assets/images/logo-aruna.png" alt="Aruna Xerox" width={520} height={148} sizes="170px" style={{ height: 44, width: "auto" }} />
               </span>
-              <p>Tirupattur’s xerox, printing &amp; binding shop since {site.since} — and the team xerox shops call for machine sales and service across 4 districts.</p>
+              <p>Copies, colour prints and binding for Tirupattur — plus sales and service for the xerox machines that do the work.</p>
               <div className="ftr-rating"><span style={{ color: "var(--y)", letterSpacing: 2 }}>★★★★★</span> {site.rating.value} on Google · {site.rating.count} reviews</div>
             </div>
 

@@ -1,4 +1,4 @@
-import { ArrowRight, Printer, Star, Truck } from "lucide-react";
+import { ArrowRight, Layers, Printer, Smartphone, Star, Wallet } from "lucide-react";
 import { icons } from "@/lib/content";
 import { links, site } from "@/lib/site";
 import { Btn, ChatIcon, Icon, Leaf } from "./ui";
@@ -53,8 +53,8 @@ export default function Hero() {
         </div>
 
         <div className="up row" style={{ gap: 10, justifyContent: "center", fontSize: 15, fontWeight: 600, color: "var(--muted)", animationDelay: ".32s" }}>
-          <span className="chip"><Icon as={icons.clock} size={19} color="#137A8F" />Opens {site.hours.open}, every day</span>
-          <span className="chip"><Icon as={icons.star} size={19} color="#E8A800" fill="#E8A800" />{site.rating.value} on Google</span>
+          <span className="chip"><Icon as={Wallet} size={19} color="#137A8F" />Cash &amp; UPI accepted</span>
+          <span className="chip"><Icon as={Layers} size={19} color="#E8A800" />Bulk orders welcome</span>
           <span className="chip"><Icon as={icons.pin} size={19} color="var(--m)" />60, Pudupet Road, opp. KVB Bank</span>
         </div>
       </div>
@@ -86,8 +86,8 @@ export default function Hero() {
         </div>
         <div className="up lift m-span row" style={{ ...tile, flexDirection: "row", flexWrap: "nowrap", animationDelay: ".66s", gridColumn: "span 2", background: "var(--ink)", color: "#fff", padding: "22px 26px", gap: 20, alignItems: "center" }}>
           <div className="col" style={{ gap: 6 }}>
-            <span className="row" style={{ gap: 8, fontSize: 15, color: "#A9A9AE" }}><Truck size={17} aria-hidden="true" />Xerox machine sales &amp; service</span>
-            <b style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-.02em", lineHeight: 1.2 }}>4 districts · 100 km service radius</b>
+            <span className="row" style={{ gap: 8, fontSize: 15, color: "#A9A9AE" }}><Smartphone size={17} aria-hidden="true" />Print from your phone</span>
+            <b style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-.02em", lineHeight: 1.2 }}>WhatsApp the file, collect it printed</b>
           </div>
           <Leaf size={64} color="var(--y)" style={{ animation: "bob 5s ease-in-out infinite" }} />
         </div>

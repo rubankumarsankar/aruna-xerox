@@ -1,6 +1,6 @@
 import { areas, icons, machines, range, reviews, serve, services, steps, timeline, visitSteps, why, C, M, Y } from "@/lib/content";
 import { links, site, yearsInBusiness } from "@/lib/site";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, Truck } from "lucide-react";
 import Faq from "./Faq";
 import { Btn, ChatIcon, Eyebrow, Icon, Leaf, vars } from "./ui";
 
@@ -24,7 +24,7 @@ export function Marquee() {
 export function Stats() {
   const big = { fontSize: 60, fontWeight: 800, letterSpacing: "-.04em", lineHeight: 1 } as const;
   const cells = [
-    { v: <><span className="count" style={vars({ "--to": yearsInBusiness() })} /><span style={{ color: C }}>+</span></>, l: "years on Pudupet Road" },
+    { v: <><span className="count" style={vars({ "--to": yearsInBusiness() })} /><span style={{ color: C }}>+</span></>, l: "years in Tirupattur" },
     { v: <>{site.rating.value}<span style={{ color: M }}>★</span></>, l: "Google rating" },
     { v: <><span className="count" style={vars({ "--to": 100 })} /><span style={{ fontSize: 28, color: "#8F8800" }}> km</span></>, l: "machine service radius" },
     { v: <span className="count" style={vars({ "--to": 4 })} />, l: "districts served" },
@@ -65,8 +65,8 @@ export function Paths() {
   return (
     <section className="wrap m-sec sec" style={{ paddingTop: 100 }}>
       <div className="grid g2" style={{ gap: 16 }}>
-        <PathCard href="#printing" img="/assets/images/print.png" photo="Printing counter" tag="For students, offices & families" title="Print, copy or bind" body="Xerox, colour prints, binding, lamination and passport photos — most jobs ready while you wait." />
-        <PathCard dark href="#machines" img="/assets/images/iso_printer.png" photo="Xerox machines in stock" tag="For xerox shops, schools & offices" title="Buy or repair a xerox machine" body="New and refurbished copiers, repair, AMC and toner — service within about 100 km." />
+        <PathCard href="#printing" img="/assets/images/print.png" photo="Printing counter" tag="For students, offices & families" title="Print, copy or bind" body="Notes, project reports, certificates, ID cards and photos — printed, bound or laminated while you wait." />
+        <PathCard dark href="#machines" img="/assets/images/iso_printer.png" photo="Xerox machines in stock" tag="For xerox shops, schools & offices" title="Buy or repair a xerox machine" body="The right copier for a new xerox shop, school or office — and quick repairs when one lets you down." />
       </div>
     </section>
   );
@@ -77,7 +77,7 @@ export function Printing() {
     <section id="printing" className="wrap sec-pad sec col" style={{ gap: 36 }}>
       <div className="rv row" style={{ justifyContent: "space-between", alignItems: "flex-end", gap: 20 }}>
         <div className="col" style={{ gap: 10, maxWidth: 660 }}>
-          <Eyebrow>01 — Printing &amp; binding</Eyebrow>
+          <Eyebrow n="01">Printing &amp; binding</Eyebrow>
           <h2 className="type h2">Everything paper, <span className="serif" style={{ color: M }}>done right.</span></h2>
         </div>
         <p className="type lead" style={{ maxWidth: 400 }}>Walk in with a pen drive or send your file on WhatsApp. One page or a full book — printed sharp, bound neat.</p>
@@ -104,11 +104,11 @@ export function WhyUs() {
     <section id="why" style={{ background: "#fff", borderBlock: "1px solid var(--line)" }}>
       <div className="wrap m-sec row" style={{ paddingBlock: 120, gap: 64, alignItems: "flex-start" }}>
         <div className="rv m-unstick col" style={{ position: "sticky", top: 140, flex: "1 1 420px", minWidth: 0, gap: 20 }}>
-          <Eyebrow>02 — Why people choose us</Eyebrow>
+          <Eyebrow n="02">Why people choose us</Eyebrow>
           <h2 className="type m-h2" style={{ fontSize: 64, fontWeight: 800, letterSpacing: "-.045em", lineHeight: 1 }}>
             Send it.<br />We print it.<br /><span className="serif" style={{ color: M, fontSize: "1.08em" }}>You collect it.</span>
           </h2>
-          <p className="type lead" style={{ maxWidth: 440 }}>That’s how simple it has been at Aruna Xerox since {site.since} — for students, schools, offices and families.</p>
+          <p className="type lead" style={{ maxWidth: 440 }}>No queues, no back-and-forth. Share the file from your phone, tell us how many copies, and pick it up on your way.</p>
           <Btn href={links.whatsapp} external variant="magenta" shine style={{ alignSelf: "flex-start" }}><ChatIcon />Send your file</Btn>
         </div>
         <div className="col" style={{ flex: "1 1 520px", minWidth: 0, gap: 18 }}>
@@ -135,50 +135,89 @@ export function EditorialBand() {
         <span className="outline">Xerox</span> <Dot c={M} /> Printing <Dot c={C} /> <span className="outline">Binding</span> <Dot c="#E3D600" /> Machines <Dot c={M} /> <span className="outline">Service</span>
       </div>
       <div className="slideR band" style={{ color: "#ECE9E2" }}>
-        Same day <Dot c={C} /> <span className="outline">Since {site.since}</span> <Dot c={M} /> Pudupet Road <Dot c="#E3D600" /> <span className="outline">Open {site.hours.open}</span>
+        Same day <Dot c={C} /> <span className="outline">Bulk orders</span> <Dot c={M} /> Pudupet Road <Dot c="#E3D600" /> <span className="outline">Open {site.hours.open}</span>
       </div>
     </div>
   );
 }
 
 export function Machines() {
+  const stats = [
+    { v: "On-site", l: "repairs at your place", icon: Truck },
+    { v: "Genuine", l: "toner & spare parts", icon: icons.trust },
+    { v: "AMC", l: "fixed yearly plans", icon: CalendarCheck },
+  ];
   return (
     <section id="machines" className="wrap sec-pad sec">
-      <div className="zoom ring m-pad col" style={{ color: "#fff", borderRadius: 36, padding: 56, gap: 44, position: "relative", overflow: "clip" }}>
-        <div aria-hidden="true" className="m-hide" style={{ position: "absolute", right: 56, top: 56, display: "flex" }}>
-          {[C, M, Y].map((c, i) => <span key={c} style={{ width: 56, height: 56, borderRadius: "50%", background: c, marginLeft: i ? -16 : 0, mixBlendMode: "screen" }} />)}
-        </div>
-        <div className="col" style={{ gap: 14, maxWidth: 760 }}>
-          <Eyebrow color={C}>03 — Xerox machines</Eyebrow>
-          <h2 className="type h2">Xerox machine sales &amp; service, <span className="serif" style={{ color: C }}>within 100 km.</span></h2>
-          <p className="type" style={{ color: "#C9C9CE" }}>Starting a xerox shop or need a copier for your office? We sell new and refurbished machines, and repair and maintain them with toner and spare parts. Running copiers every day since {site.since} — we know them inside out.</p>
-        </div>
-        <div className="grid g3" style={{ gap: 12 }}>
-          {machines.map((m, k) => (
-            <div key={m.t} className="flip lift col" style={{ animationRange: range(k, 3), background: "#151518", border: "1px solid #26262B", borderRadius: 22, padding: 22, gap: 6 }}>
-              <span className="ico m-ico" style={{ color: m.c }}><Icon as={m.icon} size={23} width={1.8} /></span>
-              <b style={{ fontSize: 19, fontWeight: 600 }}>{m.t}</b>
-              <span style={{ fontSize: 16, color: "#A9A9AE" }}>{m.d}</span>
+      <div className="mx zoom ring">
+        <div aria-hidden="true" className="mx-grid-bg" />
+        <div aria-hidden="true" className="mx-glow" />
+
+        {/* Intro: copy + photo */}
+        <div className="mx-head">
+          <div className="mx-copy from-l">
+            <Eyebrow n="03" color={C} dark>Xerox machines</Eyebrow>
+            <h2 className="type h2">Xerox machine sales &amp; service, <span className="serif" style={{ color: C }}>within 100 km.</span></h2>
+            <p className="type mx-lead">Opening a xerox shop, or need a dependable copier for your school or office? We help you pick the right machine — new or refurbished — set it up, and keep it running with regular servicing, toner and parts. We run these machines at our own counter every day, so we know where they fail and how to fix them fast.</p>
+            <div className="row" style={{ gap: 10 }}>
+              <Btn href={links.machineQuote} external variant="light"><ChatIcon />Get a machine quote</Btn>
+              <Btn href={links.call} variant="ghost"><Icon as={icons.phone} size={19} />{site.phoneDisplay}</Btn>
             </div>
+          </div>
+
+          <div className="mx-photo from-r">
+            <div className="mx-photo-img kb" role="img" aria-label="New and refurbished photocopiers with toner cartridges at Aruna Xerox" />
+            <div className="mx-stats">
+              {stats.map((s) => (
+                <div key={s.l} className="mx-stat">
+                  <Icon as={s.icon} size={18} color={C} />
+                  <b>{s.v}</b><span>{s.l}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Services */}
+        <div className="mx-cards">
+          {machines.map((m, k) => (
+            <article key={m.t} className="mx-card flip" style={{ animationRange: range(k, 3), ...vars({ "--accent": m.c }) }}>
+              <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
+                <span className="mx-ico"><Icon as={m.icon} size={24} width={1.8} /></span>
+                <span className="mx-num">0{k + 1}</span>
+              </div>
+              <h3>{m.t}</h3>
+              <p>{m.d}</p>
+              <ArrowUpRight className="mx-arrow" size={20} aria-hidden="true" />
+            </article>
           ))}
         </div>
-        <div className="col" style={{ gap: 16 }}>
-          <span style={{ fontSize: 15, fontWeight: 600, color: "#A9A9AE" }}>How a service visit works</span>
-          <ol className="m-g2" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 10, listStyle: "none", margin: 0, padding: 0 }}>
+
+        {/* Service visit timeline */}
+        <div className="mx-steps-wrap">
+          <div className="row" style={{ justifyContent: "space-between", gap: 12 }}>
+            <h3 className="mx-sub">How a service visit works</h3>
+            <span className="mx-note">Clear quote before any work starts</span>
+          </div>
+          <ol className="mx-steps">
+            <li aria-hidden="true" className="mx-line"><span className="hbar" /></li>
             {visitSteps.map((v, k) => (
-              <li key={v.t} className="pop col" style={{ animationRange: range(k, 4), borderTop: `3px solid ${v.c}`, paddingTop: 14, gap: 4 }}>
-                <span className="row" style={{ gap: 8, fontSize: 14, color: "#A9A9AE" }}><Icon as={v.icon} size={18} color={v.c} />Step {k + 1}</span>
-                <b style={{ fontSize: 18, fontWeight: 600 }}>{v.t}</b>
-                <span style={{ fontSize: 15, color: "#A9A9AE" }}>{v.d}</span>
+              <li key={v.t} className="mx-step" style={vars({ "--accent": v.c })}>
+                <span className="mx-step-dot"><Icon as={v.icon} size={20} /></span>
+                <span className="mx-step-n">Step {k + 1}</span>
+                <b>{v.t}</b>
+                <span className="mx-step-d">{v.d}</span>
               </li>
             ))}
           </ol>
         </div>
-        <div className="row" style={{ gap: 16, justifyContent: "space-between", borderTop: "1px solid #26262B", paddingTop: 28 }}>
+
+        {/* Service area */}
+        <div className="mx-foot">
+          <span className="mx-foot-l"><Icon as={icons.pin} size={18} color={M} />Service area</span>
           <div className="row" style={{ gap: 8 }}>
-            {areas.map((a) => <span key={a} style={{ border: "1px solid #33333A", borderRadius: 999, padding: "8px 14px", fontSize: 15 }}>{a}</span>)}
+            {areas.map((a) => <span key={a} className="mx-chip">{a}</span>)}
           </div>
-          <Btn href={links.machineQuote} external variant="light">Get a machine quote <ArrowUpRight className="ar" size={18} aria-hidden="true" /></Btn>
         </div>
       </div>
     </section>
@@ -193,9 +232,9 @@ export function Story() {
                     <span className="pill" style={{ position: "relative" }}>Inside our shop</span>
         </div>
         <div className="from-r col" style={{ gap: 20 }}>
-          <Eyebrow>04 — Our story</Eyebrow>
+          <Eyebrow n="04">Our story</Eyebrow>
           <h2 className="type h2">Honest service <span className="serif" style={{ color: M }}>since {site.since}</span></h2>
-          <p className="type lead">What started as a small xerox counter on Pudupet Road is now the shop students, colleges, schools and government offices trust — and the team xerox shops call when their machines need care.</p>
+          <p className="type lead">It began with a single photocopier and a line of students who needed notes copied before exams. Word spread. Today the same counter handles project reports, office paperwork and government forms — and other xerox shop owners call us when their own machines break down.</p>
           <ol style={{ listStyle: "none", margin: "8px 0 0", padding: 0, position: "relative" }}>
             <li aria-hidden="true" style={{ position: "absolute", left: 9, top: 12, bottom: 12, width: 2, background: "var(--line)", display: "flex" }}><span className="vbar" style={{ flex: 1, background: "linear-gradient(var(--c),var(--m),var(--y))" }} /></li>
             {timeline.map((t, k) => (
@@ -216,7 +255,7 @@ export function Reviews() {
     <section id="reviews" className="sec" style={{ background: "#fff", borderBlock: "1px solid var(--line)" }}>
       <div className="wrap sec-pad col" style={{ gap: 36 }}>
         <div className="rv col" style={{ gap: 10 }}>
-          <Eyebrow>05 — Reviews</Eyebrow>
+          <Eyebrow n="05">Reviews</Eyebrow>
           <h2 className="type h2">What our customers <span className="serif" style={{ color: M }}>say</span></h2>
         </div>
         <div className="grid g3">

@@ -35,8 +35,11 @@ export function Btn({ href, variant = "dark", shine, external, children, style, 
   );
 }
 
-export const Eyebrow = ({ children, color = "#B9519E" }: { children: ReactNode; color?: string }) => (
-  <span className="eye" style={{ color }}>{children}</span>
+export const Eyebrow = ({ children, n, color = "#B9519E", dark }: { children: ReactNode; n?: string; color?: string; dark?: boolean }) => (
+  <span className={`eye${dark ? " eye-dark" : ""}`} style={vars({ "--eye": color })}>
+    {n && <b className="eye-n">{n}</b>}
+    {children}
+  </span>
 );
 
 export const Leaf = ({ size, color, style, className }: { size: number; color: string; style?: CSSProperties; className?: string }) => (

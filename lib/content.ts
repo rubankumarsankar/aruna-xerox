@@ -3,7 +3,7 @@ import {
   Mail, MapPin, MessageCircle, NotebookPen, Palette, Phone, Printer, PrinterCheck, ReceiptText, RefreshCw,
   Search, Star, Store, Upload, Wrench, Zap, type LucideIcon,
 } from "lucide-react";
-import { site, yearsInBusiness } from "./site";
+import { site } from "./site";
 
 export const C = "#6CCDE0";
 export const M = "#B9519E";
@@ -43,7 +43,7 @@ export const why: Why[] = [
   { t: `Open at ${site.hours.open}`, d: `Print before college or office. Open every day till ${site.hours.close}.`, bg: "#EAF7FA", ic: "#137A8F", icon: icons.clock },
   { t: "Ready while you wait", d: "Most xerox and print jobs are done in minutes.", bg: "#F8EAF4", ic: M, icon: icons.bolt },
   { t: "Friendly for students", d: "Extra care for exam notes, projects and bulk orders.", bg: "#FCF8C6", ic: "#6B6400", icon: icons.cap },
-  { t: `Trusted since ${site.since}`, d: `${yearsInBusiness()}+ years with colleges, schools and government offices.`, bg: "#F0EFEA", ic: K, icon: icons.trust },
+  { t: "Honest, fair prices", d: "Customers call us the cheapest in town — and you always know the price before we print.", bg: "#F0EFEA", ic: K, icon: icons.trust },
 ];
 
 export const serve: string[] = ["Students & TNPSC aspirants", "B.Ed & medical students", "Colleges", "Schools", "Government offices", "Offices & shops"];
@@ -68,9 +68,9 @@ export const visitSteps: Item[] = [
 export const areas = ["Tirupattur", "Vellore", "Ambur", "Vaniyambadi", "Krishnagiri", "Dharmapuri"] as const;
 
 export const timeline: { y: string; d: string; c: string }[] = [
-  { y: String(site.since), d: "Opened a small xerox counter on Pudupet Road.", c: C },
-  { y: "[YEAR]", d: "Started xerox machine sales and service.", c: M },
-  { y: "Today", d: "Serving students, institutions and businesses across 4 districts.", c: Y },
+  { y: String(site.since), d: "Opened a one-machine xerox counter on Pudupet Road.", c: C },
+  { y: "Then", d: "Began selling and servicing xerox machines for other shops.", c: M },
+  { y: "Today", d: "A go-to counter for students and offices, with machine service across 4 districts.", c: Y },
 ];
 
 export const reviews: { q: string; c: string; span: 1 | 2 | 3 }[] = [
