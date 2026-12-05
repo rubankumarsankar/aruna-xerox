@@ -4,6 +4,10 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
+declare global {
+  interface Window { __lenis?: Lenis }
+}
+
 /** Inertial smooth scrolling (native scroll underneath, so CSS scroll timelines keep working). */
 export default function SmoothScroll() {
   useEffect(() => {
@@ -14,7 +18,8 @@ export default function SmoothScroll() {
       wheelMultiplier: 1,
       anchors: { offset: -90 },
     });
-    return () => lenis.destroy();
+    window.__lenis = lenis;
+    return () => { lenis.destroy(); delete window.__lenis; };
   }, []);
 
   return null;

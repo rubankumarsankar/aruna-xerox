@@ -212,7 +212,7 @@ export function Story() {
 
 export function Reviews() {
   return (
-    <section className="sec" style={{ background: "#fff", borderBlock: "1px solid var(--line)" }}>
+    <section id="reviews" className="sec" style={{ background: "#fff", borderBlock: "1px solid var(--line)" }}>
       <div className="wrap sec-pad col" style={{ gap: 36 }}>
         <div className="rv col" style={{ gap: 10 }}>
           <Eyebrow>05 — Reviews</Eyebrow>

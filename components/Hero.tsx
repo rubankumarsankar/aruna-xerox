@@ -24,7 +24,7 @@ export default function Hero() {
               <span key={c} style={{ width: 20, height: 20, borderRadius: "50%", background: c, marginLeft: i ? -6 : 0, mixBlendMode: "multiply" }} />
             ))}
           </span>
-          Aruna Xerox · Tirupattur’s xerox shop since {site.since}
+          Aruna Xerox<span className="m-hide">&nbsp;· Tirupattur’s xerox shop</span>&nbsp;· Since {site.since}
         </span>
 
         <h1 className="m-h1 col" style={{ fontSize: 96, fontWeight: 800, letterSpacing: "-.05em", lineHeight: 0.98, alignItems: "center", gap: 6 }}>
