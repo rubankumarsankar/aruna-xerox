@@ -45,11 +45,11 @@ export function Stats() {
 
 function PathCard({ href, dark, photo, tag, title, body, img }: { href: string; dark?: boolean; photo: string; tag: string; title: string; body: string; img: string }) {
   return (
-    <a className={`lift glow ${dark ? "from-r" : "from-l"} col`} href={href} style={{ animationRange: dark ? "entry 6% cover 34%" : "entry 0% cover 28%", textDecoration: "none", color: dark ? "#fff" : "var(--ink)", background: dark ? "var(--ink)" : "#fff", border: `1px solid ${dark ? "var(--ink)" : "var(--line)"}`, borderRadius: 32, padding: 14 }}>
-      <div className="imgz kb" role="img" aria-label={photo} style={{ height: 220, borderRadius: 22, background: `${dark ? "#1A1A1E" : "#F8EAF4"} url(${img}) center/cover`, display: "flex", alignItems: "flex-end", padding: 14 }}>
+    <a className={`path-card lift glow ${dark ? "from-r" : "from-l"} col`} href={href} style={{ animationRange: dark ? "entry 6% cover 34%" : "entry 0% cover 28%", textDecoration: "none", color: dark ? "#fff" : "var(--ink)", background: dark ? "var(--ink)" : "#fff", border: `1px solid ${dark ? "var(--ink)" : "var(--line)"}`, borderRadius: 32, padding: 14 }}>
+      <div className="path-img imgz kb" role="img" aria-label={photo} style={{ height: 220, borderRadius: 22, background: `${dark ? "#1A1A1E" : "#F8EAF4"} url(${img}) center/cover`, display: "flex", alignItems: "flex-end", padding: 14 }}>
         <span className="pill" style={{ color: "var(--ink)" }}>{photo}</span>
       </div>
-      <div className="m-pad col" style={{ padding: "26px 22px 18px", gap: 10 }}>
+      <div className="path-body m-pad col" style={{ padding: "26px 22px 18px", gap: 10 }}>
         <span style={{ fontSize: 15, fontWeight: 600, color: dark ? C : M }}>{tag}</span>
         <div className="row" style={{ flexWrap: "nowrap", justifyContent: "space-between", gap: 16 }}>
           <h2 className="type m-h2" style={{ fontSize: 34, fontWeight: 700 }}>{title}</h2>
@@ -82,15 +82,15 @@ export function Printing() {
         </div>
         <p className="type lead" style={{ maxWidth: 400 }}>Walk in with a pen drive or send your file on WhatsApp. One page or a full book — printed sharp, bound neat.</p>
       </div>
-      <div className="grid g3">
+      <div className="grid g3 svc-grid">
         {services.map((s, k) => (
-          <article key={s.t} className="lift glow pop m-span col" style={{ animationRange: range(k, 3), gridColumn: `span ${s.span}`, background: s.bg, color: s.fg, border: `1px solid ${s.bd}`, borderRadius: 26, padding: 28, gap: 12, minHeight: 230, overflow: "clip" }}>
+          <article key={s.t} className="svc-card lift glow pop m-span col" style={{ animationRange: range(k, 3), gridColumn: `span ${s.span}`, background: s.bg, color: s.fg, border: `1px solid ${s.bd}`, borderRadius: 26, padding: 28, gap: 12, minHeight: 230, overflow: "clip" }}>
             <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
               <span className="ico" style={{ width: 52, height: 52, borderRadius: 16, background: s.ib, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon as={s.icon} size={26} color={s.ic} width={1.8} /></span>
               <span style={{ fontSize: 15, fontWeight: 600, opacity: 0.5 }}>0{k + 1}</span>
             </div>
             <h3 className="type" style={{ fontSize: 26, fontWeight: 700, marginTop: "auto" }}>{s.t}</h3>
-            <p style={{ fontSize: 17, opacity: 0.85 }}>{s.d}</p>
+            <p className="svc-d" style={{ fontSize: 17, opacity: 0.85 }}>{s.d}</p>
             <span style={{ alignSelf: "flex-start", borderRadius: 999, padding: "6px 12px", fontSize: 14, fontWeight: 600, background: s.pb }}>{s.p}</span>
           </article>
         ))}
@@ -113,7 +113,7 @@ export function WhyUs() {
         </div>
         <div className="col" style={{ flex: "1 1 520px", minWidth: 0, gap: 18 }}>
           {why.map((w, k) => (
-            <div key={w.t} className="lift glow pop col stack-card" style={{ top: 110 + k * 22, animationRange: "entry 0% cover 40%", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 28, padding: 34, gap: 14, minHeight: 220, justifyContent: "flex-end" }}>
+            <div key={w.t} className="why-card lift glow pop col stack-card" style={{ top: 110 + k * 22, animationRange: "entry 0% cover 40%", background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 28, padding: 34, gap: 14, minHeight: 220, justifyContent: "flex-end" }}>
               <span style={{ position: "absolute", right: 22, top: 20, fontSize: 15, fontWeight: 600, color: "#A9A9AE" }}>0{k + 1}</span>
               <span className="ico" style={{ width: 54, height: 54, borderRadius: 16, background: w.bg, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon as={w.icon} size={26} color={w.ic} width={1.9} /></span>
               <h3 className="type" style={{ fontSize: 24, fontWeight: 700 }}>{w.t}</h3>
@@ -130,7 +130,7 @@ const Dot = ({ c }: { c: string }) => <span className="serif" style={{ color: c,
 
 export function EditorialBand() {
   return (
-    <div aria-hidden="true" style={{ overflow: "clip", padding: "20px 0 10px" }}>
+    <div aria-hidden="true" className="m-hide" style={{ overflow: "clip", padding: "20px 0 10px" }}>
       <div className="slide band">
         <span className="outline">Xerox</span> <Dot c={M} /> Printing <Dot c={C} /> <span className="outline">Binding</span> <Dot c="#E3D600" /> Machines <Dot c={M} /> <span className="outline">Service</span>
       </div>
@@ -228,7 +228,7 @@ export function Story() {
   return (
     <section id="story" className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
       <div className="grid g2" style={{ gap: 56, alignItems: "center" }}>
-        <div className="wipe kb m-photo" role="img" aria-label="Inside Aruna Xerox, Pudupet Road, Tirupattur" style={{ animationRange: "entry 0% cover 30%", minHeight: 480, borderRadius: 32, background: "#ECE8E0 url(/assets/images/iso_shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
+        <div className="story-photo wipe kb m-photo" role="img" aria-label="Inside Aruna Xerox, Pudupet Road, Tirupattur" style={{ animationRange: "entry 0% cover 30%", minHeight: 480, borderRadius: 32, background: "#ECE8E0 url(/assets/images/iso_shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
                     <span className="pill" style={{ position: "relative" }}>Inside our shop</span>
         </div>
         <div className="from-r col" style={{ gap: 20 }}>
@@ -258,8 +258,8 @@ export function Reviews() {
           <Eyebrow n="05">Reviews</Eyebrow>
           <h2 className="type h2">What our customers <span className="serif" style={{ color: M }}>say</span></h2>
         </div>
-        <div className="grid g3">
-          <div className="pop m-span col" style={{ animationRange: "entry 0% cover 28%", background: "var(--ink)", color: "#fff", borderRadius: 28, padding: 32, justifyContent: "space-between", gap: 18 }}>
+        <div className="grid g3 rev-grid">
+          <div className="rev-rating pop m-span col" style={{ animationRange: "entry 0% cover 28%", background: "var(--ink)", color: "#fff", borderRadius: 28, padding: 32, justifyContent: "space-between", gap: 18 }}>
             <span style={{ fontSize: 15, color: "#A9A9AE" }}>Google rating</span>
             <div>
               <div style={{ fontSize: 88, fontWeight: 800, letterSpacing: "-.05em", lineHeight: 1 }}>{site.rating.value}</div>
@@ -335,7 +335,7 @@ export function Visit() {
   return (
     <section id="visit" className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
       <div className="grid g2" style={{ gap: 16 }}>
-        <div className="from-l m-photo" style={{ minHeight: 460, borderRadius: 32, overflow: "clip", border: "1px solid #E1E6E6", background: "#EEF1F1" }}>
+        <div className="visit-map from-l m-photo" style={{ minHeight: 460, borderRadius: 32, overflow: "clip", border: "1px solid #E1E6E6", background: "#EEF1F1" }}>
           <iframe title="Map showing Aruna Xerox opposite KVB Bank, Pudupet Road, Tirupattur" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=Aruna+Xerox+Pudupet+Road+Tirupattur&output=embed" style={{ width: "100%", height: "100%", minHeight: 460, border: 0, display: "block" }} />
         </div>

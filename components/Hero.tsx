@@ -60,7 +60,7 @@ export default function Hero() {
       </div>
 
       {/* Bento */}
-      <div className="grid g4 m-rows" style={{ position: "relative", gridTemplateRows: "repeat(2, minmax(0, 180px))" }}>
+      <div className="grid g4 m-rows hero-bento" style={{ position: "relative", gridTemplateRows: "repeat(2, minmax(0, 180px))" }}>
         <div className="up kb m-span m-photo" role="img" aria-label="Aruna Xerox and Services shop on Pudupet Road, Tirupattur"
           style={{ animationDelay: ".4s", gridColumn: "span 2", gridRow: "span 2", borderRadius: 28, background: "#ECE8E0 url(/assets/images/shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
           <span className="pill">Shop front, 60 Pudupet Road</span>
@@ -84,7 +84,7 @@ export default function Hero() {
           <span className="row" style={{ gap: 8, fontSize: 15, fontWeight: 500, color: "#137A8F" }}><Icon as={icons.clock} size={17} />Opens early</span>
           <div><b style={{ fontSize: 40, fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1 }}>{site.hours.open}</b><div style={{ fontSize: 15, color: "var(--muted)" }}>to {site.hours.close}, every day</div></div>
         </div>
-        <div className="up lift m-span row" style={{ ...tile, flexDirection: "row", flexWrap: "nowrap", animationDelay: ".66s", gridColumn: "span 2", background: "var(--ink)", color: "#fff", padding: "22px 26px", gap: 20, alignItems: "center" }}>
+        <div className="up lift m-span row m-hide" style={{ ...tile, flexDirection: "row", flexWrap: "nowrap", animationDelay: ".66s", gridColumn: "span 2", background: "var(--ink)", color: "#fff", padding: "22px 26px", gap: 20, alignItems: "center" }}>
           <div className="col" style={{ gap: 6 }}>
             <span className="row" style={{ gap: 8, fontSize: 15, color: "#A9A9AE" }}><Smartphone size={17} aria-hidden="true" />Print from your phone</span>
             <b style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-.02em", lineHeight: 1.2 }}>WhatsApp the file, collect it printed</b>

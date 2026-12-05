@@ -73,7 +73,7 @@ export default function Footer() {
           {/* Link columns + hours */}
           <div className="ftr-cols">
             {cols.map((c) => (
-              <nav key={c.title} aria-label={c.title}>
+              <nav key={c.title} aria-label={c.title} className="ftr-links">
                 <b>{c.title}</b>
                 <ul>{c.items.map((i) => <li key={i.label}><a href={i.href}>{i.label}</a></li>)}</ul>
               </nav>

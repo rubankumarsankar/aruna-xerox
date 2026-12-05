@@ -290,3 +290,75 @@ svg.lucide { flex: none; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   body { padding-bottom: 84px; }
 }
+
+/* ---------- compact mobile layout (shorter page, app-like feel) ---------- */
+@media (max-width: 760px) {
+  .sec-pad, .m-sec { padding: 48px 18px !important; }
+  .h2, .m-h2 { font-size: 30px !important; }
+
+  /* hero: photo full width, two tiles side by side */
+  .hero-bento { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .hero-bento > :first-child { grid-column: 1 / -1 !important; min-height: 210px !important; }
+  .hero-bento > :not(:first-child) { padding: 16px !important; border-radius: 22px !important; }
+  .hero-bento > :not(:first-child) b { font-size: 30px !important; }
+  .chip { font-size: 13px; padding: 6px 12px 6px 9px; }
+
+  /* entry cards become compact rows with a thumbnail */
+  .path-card { flex-direction: row !important; align-items: center; gap: 14px; padding: 10px !important; border-radius: 22px !important; }
+  .path-img { width: 92px; height: 92px !important; flex: none; border-radius: 16px !important; padding: 0 !important; }
+  .path-img .pill { display: none; }
+  .path-body { padding: 2px 4px !important; gap: 4px !important; min-width: 0; flex: 1; }
+  .path-body h2 { font-size: 19px !important; }
+  .path-body p { display: none; }
+  .path-body .ico { width: 34px !important; height: 34px !important; }
+
+  /* services: 2-column grid, first and last full width */
+  .svc-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .svc-card { grid-column: auto !important; padding: 16px !important; min-height: 0 !important; gap: 8px !important; border-radius: 20px !important; }
+  .svc-card:first-child, .svc-card:last-child { grid-column: 1 / -1 !important; }
+  .svc-card h3 { font-size: 17px !important; margin-top: 4px !important; }
+  .svc-card .svc-d { font-size: 14px !important; line-height: 1.45; }
+  .svc-card .ico { width: 40px !important; height: 40px !important; border-radius: 12px !important; }
+  .svc-card .ico svg { width: 20px; height: 20px; }
+  .svc-card > span:last-child { font-size: 12px !important; padding: 4px 10px !important; }
+  #printing { gap: 24px !important; }
+
+  /* why us: icon-left rows */
+  #why > div { gap: 28px !important; }
+  .why-card { min-height: 0 !important; padding: 18px !important; display: grid !important; grid-template-columns: 48px 1fr; column-gap: 14px; row-gap: 2px; align-items: start; border-radius: 20px !important; }
+  .why-card > span:first-child { display: none; }
+  .why-card .ico { grid-row: 1 / span 2; width: 48px !important; height: 48px !important; border-radius: 14px !important; }
+  .why-card h3 { grid-column: 2; font-size: 18px !important; }
+  .why-card p { grid-column: 2; font-size: 15px !important; }
+
+  /* machines: swipe carousel for services */
+  .mx { gap: 32px !important; }
+  .mx-lead { font-size: 16px; }
+  .mx-photo-img { aspect-ratio: 16 / 10; border-radius: 20px; }
+  .mx-cards { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 0 -20px; padding: 4px 20px 10px; scrollbar-width: none; }
+  .mx-cards::-webkit-scrollbar { display: none; }
+  .mx-cards .mx-card { flex: 0 0 76%; scroll-snap-align: start; min-height: 0; padding: 18px; animation: none !important; }
+
+  /* story */
+  .story-photo { min-height: 220px !important; }
+  #story .grid { gap: 26px !important; }
+
+  /* reviews: swipe carousel */
+  .rev-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px !important; margin: 0 -18px; padding: 4px 18px 10px; scrollbar-width: none; }
+  .rev-grid::-webkit-scrollbar { display: none; }
+  .rev-grid > * { flex: 0 0 84%; scroll-snap-align: start; animation: none !important; padding: 22px !important; }
+  .rev-grid blockquote { font-size: 21px !important; }
+  .rev-rating > div > div:first-child { font-size: 64px !important; }
+
+  /* visit: shorter map */
+  .visit-map, .visit-map iframe { min-height: 240px !important; height: 240px !important; }
+
+  /* footer: drop duplicate link lists (header menu covers them) */
+  .ftr-cols { display: none !important; }
+
+  /* 3-step list: tighter cards */
+  .from-l ol.col > li.card { padding: 14px !important; gap: 14px !important; }
+  .from-l ol.col > li.card > span:first-child { width: 40px !important; height: 40px !important; }
+  .from-l ol.col > li.card p { font-size: 15px !important; }
+  .ftr-in { gap: 32px !important; }
+}
