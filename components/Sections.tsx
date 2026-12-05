@@ -8,7 +8,7 @@ const stars = <span style={{ color: "#E8A800", letterSpacing: 2 }}>★★★★�
 export function Marquee() {
   const items = [...serve, ...serve];
   return (
-    <section aria-label="Who we serve" style={{ borderBlock: "1px solid var(--line)", background: "#fff", overflow: "hidden" }}>
+    <section aria-label="Who we serve" style={{ borderBlock: "1px solid var(--line)", background: "#fff", overflow: "clip" }}>
       <div style={{ display: "flex", width: "max-content", animation: "mq 36s linear infinite", padding: "20px 0" }}>
         {items.map((t, k) => (
           <span key={k} aria-hidden={k >= serve.length || undefined} className="row" style={{ flexWrap: "nowrap", gap: 28, paddingRight: 28, whiteSpace: "nowrap", fontSize: 20, fontWeight: 600, letterSpacing: "-.01em", color: "var(--muted)" }}>
@@ -30,7 +30,7 @@ export function Stats() {
   ];
   return (
     <section aria-label="Aruna Xerox in numbers" className="wrap m-sec sec" style={{ paddingTop: 88 }}>
-      <div className="m-g2 card" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", overflow: "hidden" }}>
+      <div className="m-g2 card" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", overflow: "clip" }}>
         {cells.map((c, k) => (
           <div key={c.l} className="pop stat" style={{ animationRange: `entry ${k * 6}% cover ${25 + k * 6}%`, padding: 30, borderRight: k < 3 ? "1px solid var(--line)" : undefined }}>
             <div style={big}>{c.v}</div>
@@ -83,7 +83,7 @@ export function Printing() {
       </div>
       <div className="grid g3">
         {services.map((s, k) => (
-          <article key={s.t} className="lift glow pop m-span col" style={{ animationRange: range(k, 3), gridColumn: `span ${s.span}`, background: s.bg, color: s.fg, border: `1px solid ${s.bd}`, borderRadius: 26, padding: 28, gap: 12, minHeight: 230, overflow: "hidden" }}>
+          <article key={s.t} className="lift glow pop m-span col" style={{ animationRange: range(k, 3), gridColumn: `span ${s.span}`, background: s.bg, color: s.fg, border: `1px solid ${s.bd}`, borderRadius: 26, padding: 28, gap: 12, minHeight: 230, overflow: "clip" }}>
             <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
               <span className="ico" style={{ width: 52, height: 52, borderRadius: 16, background: s.ib, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon d={s.icon} size={26} stroke={s.ic} width={1.8} /></span>
               <span style={{ fontSize: 15, fontWeight: 600, opacity: 0.5 }}>0{k + 1}</span>
@@ -129,7 +129,7 @@ const Dot = ({ c }: { c: string }) => <span className="serif" style={{ color: c,
 
 export function EditorialBand() {
   return (
-    <div aria-hidden="true" style={{ overflow: "hidden", padding: "20px 0 10px" }}>
+    <div aria-hidden="true" style={{ overflow: "clip", padding: "20px 0 10px" }}>
       <div className="slide band">
         <span className="outline">Xerox</span> <Dot c={M} /> Printing <Dot c={C} /> <span className="outline">Binding</span> <Dot c="#E3D600" /> Machines <Dot c={M} /> <span className="outline">Service</span>
       </div>
@@ -143,7 +143,7 @@ export function EditorialBand() {
 export function Machines() {
   return (
     <section id="machines" className="wrap sec-pad sec">
-      <div className="zoom ring m-pad col" style={{ color: "#fff", borderRadius: 36, padding: 56, gap: 44, position: "relative", overflow: "hidden" }}>
+      <div className="zoom ring m-pad col" style={{ color: "#fff", borderRadius: 36, padding: 56, gap: 44, position: "relative", overflow: "clip" }}>
         <div aria-hidden="true" className="m-hide" style={{ position: "absolute", right: 56, top: 56, display: "flex" }}>
           {[C, M, Y].map((c, i) => <span key={c} style={{ width: 56, height: 56, borderRadius: "50%", background: c, marginLeft: i ? -16 : 0, mixBlendMode: "screen" }} />)}
         </div>
@@ -188,7 +188,7 @@ export function Story() {
   return (
     <section id="story" className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
       <div className="grid g2" style={{ gap: 56, alignItems: "center" }}>
-        <div className="pop m-photo" role="img" aria-label="Founder of Aruna Xerox at the counter" style={{ animationRange: "entry 0% cover 30%", minHeight: 480, borderRadius: 32, background: "#ECE8E0 url(/assets/images/iso_shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "hidden" }}>
+        <div className="pop m-photo" role="img" aria-label="Founder of Aruna Xerox at the counter" style={{ animationRange: "entry 0% cover 30%", minHeight: 480, borderRadius: 32, background: "#ECE8E0 url(/assets/images/iso_shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
           <Leaf size={180} color="var(--y)" style={{ position: "absolute", left: -40, top: -40, opacity: 0.5 }} />
           <span className="pill" style={{ position: "relative" }}>Owner at the counter</span>
         </div>
@@ -275,7 +275,7 @@ export function StepsFaq() {
 export function FinalCta() {
   return (
     <section className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
-      <div className="zoom m-pad row" style={{ background: M, color: "#fff", borderRadius: 36, padding: 64, gap: 32, justifyContent: "space-between", position: "relative", overflow: "hidden" }}>
+      <div className="zoom m-pad row" style={{ background: M, color: "#fff", borderRadius: 36, padding: 64, gap: 32, justifyContent: "space-between", position: "relative", overflow: "clip" }}>
         <Leaf size={220} color="var(--y)" style={{ position: "absolute", right: -50, top: -60, opacity: 0.9, animation: "bob 7s ease-in-out infinite" }} />
         <Leaf size={140} color="var(--c)" style={{ position: "absolute", right: 190, bottom: -60, opacity: 0.9, animation: "bob 6s ease-in-out infinite 1s" }} />
         <div className="col" style={{ position: "relative", gap: 12, maxWidth: 640 }}>
@@ -296,7 +296,7 @@ export function Visit() {
   return (
     <section id="visit" className="wrap m-sec sec" style={{ paddingBottom: 100 }}>
       <div className="grid g2" style={{ gap: 16 }}>
-        <div className="pop m-photo" style={{ animationRange: "entry 0% cover 28%", minHeight: 460, borderRadius: 32, overflow: "hidden", border: "1px solid #E1E6E6", background: "#EEF1F1" }}>
+        <div className="pop m-photo" style={{ animationRange: "entry 0% cover 28%", minHeight: 460, borderRadius: 32, overflow: "clip", border: "1px solid #E1E6E6", background: "#EEF1F1" }}>
           <iframe title="Map showing Aruna Xerox opposite KVB Bank, Pudupet Road, Tirupattur" loading="lazy" referrerPolicy="no-referrer-when-downgrade"
             src="https://www.google.com/maps?q=Aruna+Xerox+Pudupet+Road+Tirupattur&output=embed" style={{ width: "100%", height: "100%", minHeight: 460, border: 0, display: "block" }} />
         </div>

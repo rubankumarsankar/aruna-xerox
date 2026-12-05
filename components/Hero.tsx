@@ -58,9 +58,9 @@ export default function Hero() {
       </div>
 
       {/* Bento */}
-      <div className="grid g4" style={{ position: "relative", gridTemplateRows: "repeat(2, minmax(0, 180px))" }}>
+      <div className="grid g4 m-rows" style={{ position: "relative", gridTemplateRows: "repeat(2, minmax(0, 180px))" }}>
         <div className="up m-span m-photo" role="img" aria-label="Aruna Xerox and Services shop on Pudupet Road, Tirupattur"
-          style={{ animationDelay: ".4s", gridColumn: "span 2", gridRow: "span 2", borderRadius: 28, background: "#ECE8E0 url(/assets/images/shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "hidden" }}>
+          style={{ animationDelay: ".4s", gridColumn: "span 2", gridRow: "span 2", borderRadius: 28, background: "#ECE8E0 url(/assets/images/shop.png) center/cover", display: "flex", alignItems: "flex-end", padding: 18, position: "relative", overflow: "clip" }}>
           <span className="pill">Shop front, 60 Pudupet Road</span>
           <div className="m-hide col" style={{ position: "absolute", right: 18, top: 18, width: 250, background: "rgba(255,255,255,.82)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,.9)", borderRadius: 20, padding: 16, gap: 10, boxShadow: "0 20px 40px -24px rgba(0,0,0,.4)" }}>
             <div className="row" style={{ justifyContent: "space-between" }}>
@@ -68,7 +68,7 @@ export default function Hero() {
               <span className="row" style={{ gap: 6, fontSize: 13, fontWeight: 600, color: "var(--m-dark)" }}><span className="dot" style={{ width: 7, height: 7, background: "var(--m)" }} />Printing</span>
             </div>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>Project report · 42 pages · Colour + spiral</span>
-            <div style={{ height: 6, borderRadius: 3, background: "#ECE8E0", overflow: "hidden" }}>
+            <div style={{ height: 6, borderRadius: 3, background: "#ECE8E0", overflow: "clip" }}>
               <div style={{ height: "100%", borderRadius: 3, background: "var(--cmy)", animation: "fill 5s ease-in-out infinite" }} />
             </div>
             <span style={{ fontSize: 13, color: "var(--dim)" }}>Ready in about 10 minutes</span>
