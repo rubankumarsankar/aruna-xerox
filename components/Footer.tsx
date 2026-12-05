@@ -27,7 +27,7 @@ export default function Footer() {
           <div className="grid g4" style={{ gap: 32, fontSize: 16, lineHeight: 2 }}>
             <div className="col" style={{ gap: 12, lineHeight: 1.6 }}>
               <span style={{ background: "#fff", borderRadius: 14, padding: "8px 12px", alignSelf: "flex-start" }}>
-                <Image src="/assets/images/logo.png" alt="Aruna Xerox logo" width={114} height={38} style={{ height: 38, width: "auto" }} />
+                <Image src="/assets/images/logo.png" alt="Aruna Xerox logo" width={38} height={38} style={{ height: 38, width: "auto" }} />
               </span>
               <span>Xerox, colour printing, binding, lamination, passport photos and xerox machine sales &amp; service.</span>
             </div>
