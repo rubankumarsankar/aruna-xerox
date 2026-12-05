@@ -32,6 +32,7 @@ const jsonLd = {
   "@id": site.url,
   url: site.url,
   telephone: site.phoneE164,
+  email: site.email,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -41,12 +42,20 @@ const jsonLd = {
     addressCountry: "IN",
   },
   aggregateRating: { "@type": "AggregateRating", ratingValue: site.rating.value, reviewCount: site.rating.count },
-  openingHoursSpecification: [{
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: site.hours.open24,
-    closes: site.hours.close24,
-  }],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: site.hours.open24,
+      closes: site.hours.close24,
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Sunday",
+      opens: site.hours.sunOpen24,
+      closes: site.hours.close24,
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

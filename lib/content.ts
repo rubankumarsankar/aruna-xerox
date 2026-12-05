@@ -77,9 +77,8 @@ export const timeline: { y: string; d: string; c: string }[] = [
   { y: "Today", d: "Serving students, institutions and businesses across 4 districts.", c: Y },
 ];
 
-export const reviews: { q: string; c: string; span: 1 | 2 }[] = [
-  { q: "“You can save money, genuine price.”", c: C, span: 1 },
-  { q: "“[Third real Google review]”", c: Y, span: 2 },
+export const reviews: { q: string; c: string; span: 1 | 2 | 3 }[] = [
+  { q: "“You can save money, genuine price.”", c: C, span: 3 },
 ];
 
 export const steps: { t: string; d: string; c: string; fg: string }[] = [
@@ -89,8 +88,8 @@ export const steps: { t: string; d: string; c: string; fg: string }[] = [
 ];
 
 export const faqs: { q: string; a: string }[] = [
-  { q: "What time does Aruna Xerox open?", a: `Every day from ${site.hours.open} to ${site.hours.close}, so you can print before college or office.` },
-  { q: "Can I send my file on WhatsApp for printing?", a: `Yes. Send it to ${site.phoneDisplay} with copies and options. We tell you when it’s ready.` },
+  { q: "What time does Aruna Xerox open?", a: `Monday to Saturday ${site.hours.open} – ${site.hours.close}, and Sunday from ${site.hours.sunOpen} – ${site.hours.close}. Print before college or office.` },
+  { q: "Can I send my file on WhatsApp for printing?", a: `Yes. WhatsApp it to ${site.phoneDisplay} (or email ${site.email}) with copies and options. We tell you when it’s ready.` },
   { q: "How fast will my work be ready?", a: "Most xerox and print jobs are ready while you wait. Binding usually takes [TIME]." },
   { q: "Do you print TNPSC notes and B.Ed books?", a: "Yes. We print and bind TNPSC study notes, B.Ed and medical books — single copies or bulk orders." },
   { q: "Do you service xerox machines outside Tirupattur?", a: "Yes — across Tirupattur, Vellore, Krishnagiri and Dharmapuri, about 100 km around our shop." },

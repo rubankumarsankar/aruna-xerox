@@ -303,9 +303,14 @@ export function Visit() {
         <div className="pop m-pad card col" style={{ animationRange: "entry 6% cover 34%", borderRadius: 32, padding: 40, gap: 22 }}>
           <span className="row" style={{ alignSelf: "flex-start", gap: 8, background: "#E8F7EE", color: "#1B7F45", borderRadius: 999, padding: "7px 14px", fontSize: 15, fontWeight: 600 }}><span className="dot" style={{ width: 8, height: 8, background: "var(--wa)" }} />Open every day from {h.open}</span>
           <h2 className="clip m-h2" style={{ fontSize: 44, fontWeight: 700 }}>Visit us on Pudupet Road</h2>
-          <address className="lead" style={{ fontStyle: "normal", fontSize: 18 }}>{site.name}<br />{a.street}<br />{a.city}, {a.region} – {a.postalCode}</address>
+          <address className="lead" style={{ fontStyle: "normal", fontSize: 18 }}>{site.name}<br />{a.street}<br />{a.city}, {a.region} – {a.postalCode}
+            <span className="col" style={{ marginTop: 12, gap: 4, fontSize: 17 }}>
+              <span>Phone / WhatsApp: <a href={links.call} style={{ fontWeight: 600 }}>{site.phoneDisplay}</a></span>
+              <span>Email: <a href={links.email} style={{ fontWeight: 600, wordBreak: "break-all" }}>{site.email}</a></span>
+            </span>
+          </address>
           <dl style={{ borderTop: "1px solid var(--line)", margin: 0 }}>
-            {[["Monday – Saturday", `${h.open} – ${h.close}`], ["Sunday", `${h.open} – ${h.close}`]].map(([d, t]) => (
+            {[["Monday – Saturday", `${h.open} – ${h.close}`], ["Sunday", `${h.sunOpen} – ${h.close}`]].map(([d, t]) => (
               <div key={d} className="row" style={{ justifyContent: "space-between", padding: "12px 0", borderBottom: "1px solid var(--line)" }}><dt>{d}</dt><dd style={{ margin: 0, fontWeight: 600 }}>{t}</dd></div>
             ))}
           </dl>

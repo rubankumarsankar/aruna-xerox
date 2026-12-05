@@ -5,8 +5,9 @@ import { Btn } from "./ui";
 const columns: { title: string; items: string[] }[] = [
   { title: "Printing", items: ["Xerox & photocopies", "Colour printing", "Spiral & soft binding", "Exam notes & books"] },
   { title: "Xerox machines", items: ["New & refurbished", "Repair & service", "AMC", "Toner & spares"] },
-  { title: "Contact", items: [site.phoneDisplay, "60, Pudupet Road", "Tirupattur, Tamil Nadu"] },
 ];
+
+const footLink = { color: "#C9C9CE", textDecoration: "none" } as const;
 
 const barLink = { flex: 1, minHeight: 52, borderRadius: 999, textDecoration: "none", fontWeight: 600, fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center" } as const;
 
@@ -34,6 +35,13 @@ export default function Footer() {
             {columns.map((c) => (
               <div key={c.title}><b style={{ color: "#fff" }}>{c.title}</b>{c.items.map((i) => <div key={i}>{i}</div>)}</div>
             ))}
+            <div>
+              <b style={{ color: "#fff" }}>Contact</b>
+              <div><a href={links.call} style={footLink}>{site.phoneDisplay}</a></div>
+              <div><a href={links.whatsapp} target="_blank" rel="noopener noreferrer" style={footLink}>WhatsApp us</a></div>
+              <div><a href={links.email} style={{ ...footLink, wordBreak: "break-all" }}>{site.email}</a></div>
+              <address style={{ fontStyle: "normal", lineHeight: 1.6, marginTop: 6 }}>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</address>
+            </div>
           </div>
           <p style={{ fontSize: 15, color: "#8A8A90" }}>Serving Tirupattur (Tirupathur / Tiruppattur), Vellore, Ambur, Vaniyambadi, Krishnagiri and Dharmapuri.</p>
           <div className="row" style={{ justifyContent: "space-between", gap: 12, borderTop: "1px solid #26262B", paddingTop: 20, fontSize: 14, color: "#8A8A90" }}>
